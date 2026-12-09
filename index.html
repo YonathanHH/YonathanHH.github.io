@@ -9,7 +9,7 @@
       content="Portfolio of Yonathan Hary Hutagalung, data scientist and geothermal energy researcher. End-to-end machine learning, deep learning and energy analytics projects, most of them deployed and open source."
     />
     <meta name="author" content="Yonathan Hary Hutagalung" />
-    <meta name="theme-color" content="#070707" />
+    <meta name="theme-color" content="#132718" />
     <link rel="canonical" href="https://yonathanhh.github.io/" />
 
     <!-- Type. Oswald carries display, Rajdhani the UI, Inter the prose.
@@ -133,23 +133,23 @@
       }
     </script>
 
-    <!-- The site mark, built from public/icon-logo.jpeg.
+    <!-- The site mark: the navbar YH emblem, redrawn for a tab.
 
-         The previous icon was an inline SVG drawing the letters "YH" on a teal
-         square, which had the advantage of being hand-authored vector but only
-         ever approximated the real logo. These are cut from the logo itself.
+         public/favicon.svg is the source of truth and the file modern browsers
+         use. The PNGs and the ICO are generated from the same geometry by
+         scripts/make-icons.py, because a 16px tab cannot show a gradient and
+         older browsers still ask for the raster files.
 
-         The mark is thin-stroked and carries ink at both ends of the luminance
-         range, an almost-black navy and a bright cyan, so at tab sizes it
-         collapses to a single ink and sits on an opaque plate. That keeps the
-         tab icon legible over light and dark browser chrome alike instead of
-         depending on which one the user has. -->
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="/icon-16.png" sizes="16x16" type="image/png" />
-    <link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png" />
-    <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-    <link rel="manifest" href="/site.webmanifest" />
+         Every icon URL carries ?v=doom. Browsers cache tab icons far longer
+         than they cache pages, so without a new query string a returning
+         visitor keeps the old teal mark for weeks. -->
+    <link rel="icon" href="/favicon.svg?v=doom" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico?v=doom" sizes="32x32" />
+    <link rel="icon" href="/icon-16.png?v=doom" sizes="16x16" type="image/png" />
+    <link rel="icon" href="/icon-32.png?v=doom" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/icon-192.png?v=doom" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=doom" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest?v=doom" />
   </head>
   <body>
     <div id="root"></div>

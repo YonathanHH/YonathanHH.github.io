@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Yonathan Hary">
+  <!-- The navbar YH emblem, reduced to what survives a 16px tab: a Latverian
+       green plate, a brushed silver frame, flat silver letters, and the cloak
+       green rule under them. No gradients: they collapse to mud at tab size.
+
+       The Y is one filled outline rather than three strokes, because square
+       caps on the arms leave a step where they meet the stem. -->
+  <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="4" fill="#132718" stroke="#a8a79f" stroke-width="1.5" />
+  <path
+    d="M7.2 14.35L12.75 21.75V30h4.5v-8.25L22.8 14.35 19.2 11.65 15 17.25 10.8 11.65z"
+    fill="#a8a79f"
+  />
+  <g fill="none" stroke="#a8a79f" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M28.5 13v17" />
+    <path d="M38.5 13v17" />
+    <path d="M28.5 21h10" />
+  </g>
+  <path d="M13 35.5h22" stroke="#264112" stroke-width="3" />
+</svg>

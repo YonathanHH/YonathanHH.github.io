@@ -6,6 +6,7 @@ import { skills } from '../data/skills';
 import { profile } from '../data/profile';
 import { imageSize, isLogoImage } from '../data/imageSizes';
 import { LENSES, Lens, PROJECT_LENS } from '../data/lenses';
+import DoomsdayCountdown from '../components/DoomsdayCountdown';
 import { cn } from '../lib/cn';
 
 const ALL = 'All';
@@ -259,6 +260,10 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Hidden until the Ask widget hears a Doom keyword. It renders nothing
+          at all until then, so the hero hands straight over to the archive. */}
+      <DoomsdayCountdown />
 
       <ArchiveSheet />
 
