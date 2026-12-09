@@ -9,19 +9,18 @@
       content="Portfolio of Yonathan Hary Hutagalung, data scientist and geothermal energy researcher. End-to-end machine learning, deep learning and energy analytics projects, most of them deployed and open source."
     />
     <meta name="author" content="Yonathan Hary Hutagalung" />
-    <meta name="theme-color" content="#01696f" />
+    <meta name="theme-color" content="#070707" />
     <link rel="canonical" href="https://yonathanhh.github.io/" />
 
-    <!-- The two faces the first paint needs. Satoshi carries the hero headline,
-         so it goes on the critical path. The mono face does not: it is only
-         used at label sizes, and swapping it in costs no layout shift because
-         the fallback is advance-matched. -->
+    <!-- Type. Oswald carries display, Rajdhani the UI, Inter the prose.
+         Served by Google Fonts over https, which works unchanged on GitHub
+         Pages: the URLs are absolute, so Vite's relative base cannot break
+         them, and display=swap means text paints before the faces arrive. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="preload"
-      href="/fonts/satoshi-variable.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@600;700&family=Rajdhani:wght@500;600&display=swap"
     />
 
     <!-- The hero is the LCP element and is referenced from a <picture>, where

@@ -5,10 +5,10 @@ export default function Articles() {
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
       <header className="arrive max-w-[62ch]">
-        <h1 className="text-[2rem] font-bold leading-[1.06] tracking-[-0.03em] sm:text-[2.75rem]">
+        <h1 className="font-display text-[2rem] font-bold uppercase leading-[1.02] tracking-[-0.02em] sm:text-[2.75rem]">
           Articles &amp; Insights
         </h1>
-        <p className="mt-5 text-[1.0625rem] leading-[1.65] text-[var(--color-ink-600)] dark:text-[var(--color-ink-300)]">
+        <p className="mt-5 text-[1.0625rem] leading-[1.65] text-[var(--color-silver)]">
           Thoughts, tutorials, and insights on data science, machine learning, and sustainable
           energy.
         </p>

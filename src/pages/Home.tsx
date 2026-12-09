@@ -38,7 +38,7 @@ function SheetFrame({ project }: { project: Project }) {
       <div
         className={cn(
           'h-[var(--frame-h)] overflow-hidden',
-          logo ? 'bg-white' : 'bg-[var(--color-ink-100)] dark:bg-[var(--color-ink-800)]'
+          logo ? 'bg-[var(--color-silver-bright)]' : 'bg-[var(--color-latveria)]'
         )}
       >
         <img
@@ -58,7 +58,7 @@ function SheetFrame({ project }: { project: Project }) {
 
       <p
         title={project.title}
-        className="mt-2 line-clamp-2 text-[0.8125rem] leading-[1.4] text-[var(--color-ink-600)] transition-colors duration-200 group-hover:text-[var(--color-primary-text)] dark:text-[var(--color-ink-300)]"
+        className="mt-2 line-clamp-2 font-ui text-[0.875rem] leading-[1.4] text-[var(--color-steel)] transition-colors duration-200 group-hover:text-[var(--color-silver-bright)]"
       >
         {project.title}
       </p>
@@ -113,9 +113,9 @@ function ArchiveSheet() {
           <p
             role="status"
             aria-live="polite"
-            className="text-[1rem] text-[var(--color-ink-600)] dark:text-[var(--color-ink-300)]"
+            className="font-ui text-[0.9375rem] uppercase tracking-[0.06em] text-[var(--color-steel)]"
           >
-            <span className="font-bold tabular-nums text-[var(--color-text-light)] dark:text-[var(--color-text-dark)]">
+            <span className="font-semibold tabular-nums text-[var(--color-silver-bright)]">
               {visible.length}
             </span>
             {lens === ALL
@@ -138,10 +138,10 @@ function ArchiveSheet() {
                   onClick={() => setLens(name)}
                   aria-pressed={active}
                   className={cn(
-                    'relative pb-1 text-[0.875rem] font-medium transition-colors duration-200',
+                    'relative pb-1 font-ui text-[0.9375rem] font-semibold uppercase tracking-[0.08em] transition-colors duration-200',
                     active
-                      ? 'text-[var(--color-text-light)] dark:text-[var(--color-text-dark)]'
-                      : 'text-[var(--color-ink-500)] hover:text-[var(--color-text-light)] dark:hover:text-[var(--color-text-dark)]'
+                      ? 'text-[var(--color-silver-bright)]'
+                      : 'text-[var(--color-steel)] hover:text-[var(--color-silver-bright)]'
                   )}
                 >
                   {name}
@@ -149,8 +149,8 @@ function ArchiveSheet() {
                     className={cn(
                       'ml-1.5 text-[0.8125rem] tabular-nums',
                       active
-                        ? 'text-[var(--color-primary-text)]'
-                        : 'text-[var(--color-ink-500)]'
+                        ? 'text-[var(--color-silver)]'
+                        : 'text-[var(--color-steel)]'
                     )}
                   >
                     {count}
@@ -158,7 +158,7 @@ function ArchiveSheet() {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'absolute inset-x-0 -bottom-px h-0.5 origin-left bg-[var(--color-primary)] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]',
+                      'absolute inset-x-0 -bottom-px h-0.5 origin-left bg-[var(--color-doom)] shadow-[0_0_12px_rgba(38,65,18,0.9)] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]',
                       active ? 'scale-x-100' : 'scale-x-0'
                     )}
                   />
@@ -222,25 +222,28 @@ export default function Home() {
           />
         </picture>
 
+        {/* Doom scrim. Phone: vertical, void at the foot where the type sits.
+            Desktop: the 90 degree ramp, heaviest on the left so the headline
+            reads, releasing to 0.25 on the right so the portrait survives. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,14,15,0.9)_0%,rgba(10,14,15,0.8)_45%,rgba(10,14,15,0.55)_75%,rgba(10,14,15,0.28)_100%)] md:hidden"
+          className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,7,7,0.94)_0%,rgba(19,39,24,0.78)_45%,rgba(7,7,7,0.55)_75%,rgba(7,7,7,0.3)_100%)] md:hidden"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 hidden bg-[linear-gradient(100deg,rgba(10,13,14,0.62)_0%,rgba(10,13,14,0.56)_38%,rgba(10,13,14,0.3)_62%,rgba(10,13,14,0.04)_88%,rgba(10,13,14,0)_100%),linear-gradient(to_top,rgba(10,13,14,0.35)_0%,rgba(10,13,14,0)_38%)] md:block"
+          className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(7,7,7,0.88)_0%,rgba(19,39,24,0.55)_55%,rgba(7,7,7,0.25)_100%)] md:block"
         />
 
         <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="arrive arrive-1 max-w-[13ch] text-[clamp(2.75rem,8vw,8.5rem)] font-bold leading-[0.9] tracking-[-0.045em] text-white text-balance">
+          <h1 className="arrive arrive-1 max-w-[13ch] font-display text-[clamp(2.5rem,7.2vw,7rem)] font-bold uppercase leading-[0.9] tracking-[-0.02em] text-[var(--color-silver-bright)] text-balance">
             Yonathan Hary Hutagalung
           </h1>
 
-          <p className="arrive arrive-2 mt-6 max-w-[26ch] text-[1.5rem] font-medium leading-[1.25] tracking-[-0.02em] text-white text-balance">
+          <p className="arrive arrive-2 mt-6 max-w-[30ch] font-ui text-[1.5rem] font-semibold uppercase leading-[1.2] tracking-[0.04em] text-[var(--color-silver)] text-balance">
             Bridging Geoscience and Machine Learning
           </p>
 
-          <p className="arrive arrive-3 mt-4 max-w-[46ch] text-[1rem] font-light leading-[1.6] text-white/85">
+          <p className="arrive arrive-3 mt-4 max-w-[46ch] text-[1rem] leading-[1.6] text-[var(--color-silver)]">
             Data Scientist and Geothermal Energy Researcher, delivering end-to-end projects from
             EDA through model deployment.
           </p>
@@ -248,7 +251,7 @@ export default function Home() {
           <div className="arrive arrive-4 mt-8">
             <Link
               to="/projects"
-              className="btn bg-white px-6 py-3 text-[1rem] text-[var(--color-text-light)] hover:bg-[var(--color-ink-50)]"
+              className="btn btn-primary px-6 py-3 text-[1rem]"
             >
               View projects
               <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
@@ -271,19 +274,19 @@ export default function Home() {
             <div className="reveal lg:col-span-7">
               <h2
                 id="about-heading"
-                className="text-[2.5rem] font-bold leading-[1.06] tracking-[-0.03em]"
+                className="text-[2.5rem] font-bold uppercase leading-[1.02] tracking-[-0.02em]"
               >
                 About
               </h2>
 
-              <p className="mt-6 max-w-[62ch] text-[1rem] leading-[1.7] text-[var(--color-ink-600)] dark:text-[var(--color-ink-300)]">
+              <p className="mt-6 max-w-[62ch] text-[1rem] leading-[1.7] text-[var(--color-silver)]">
                 I am a geothermal energy researcher and data scientist with an MSc in Sustainable
                 Energy from Reykjavik University and a BSc in Geology. My work sits where
                 geothermal systems, reservoir modelling, geological interpretation, and
                 data-driven analysis meet.
               </p>
 
-              <p className="mt-5 max-w-[62ch] text-[1rem] leading-[1.7] text-[var(--color-ink-600)] dark:text-[var(--color-ink-300)]">
+              <p className="mt-5 max-w-[62ch] text-[1rem] leading-[1.7] text-[var(--color-silver)]">
                 I have worked across geothermal research and applied data projects, building
                 practical tools and models that turn complex technical data into useful insights,
                 from numerical reservoir modelling in TOUGH2 to machine learning systems that run
@@ -292,9 +295,7 @@ export default function Home() {
             </div>
 
             <div className="reveal lg:col-span-5 lg:pb-1">
-              <p className="text-[0.8125rem] font-medium text-[var(--color-ink-500)]">
-                Currently
-              </p>
+              <p className="label">Currently</p>
               <p className="mt-2 max-w-[34ch] text-[1rem] leading-[1.6]">
                 Open to new opportunities in {profile.openTo}.
               </p>
@@ -324,11 +325,11 @@ export default function Home() {
           <div className="reveal flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3">
             <h2
               id="capabilities"
-              className="text-[2.5rem] font-bold leading-[1.06] tracking-[-0.03em]"
+              className="text-[2.5rem] font-bold uppercase leading-[1.02] tracking-[-0.02em]"
             >
               Capabilities
             </h2>
-            <p className="text-[0.8125rem] text-[var(--color-ink-500)]">
+            <p className="font-ui text-[0.9375rem] uppercase tracking-[0.08em] text-[var(--color-steel)]">
               {skillCount} tools and methods, {skillGroups.length} groups
             </p>
           </div>
@@ -336,8 +337,8 @@ export default function Home() {
           <dl className="mt-10 grid gap-x-16 gap-y-9 md:mt-12 md:grid-cols-2">
             {skillGroups.map(([group, items]) => (
               <div key={group} className="reveal">
-                <dt className="text-[1.25rem] font-medium tracking-[-0.012em]">{group}</dt>
-                <dd className="mt-2 text-[1rem] leading-[1.65] text-[var(--color-ink-600)] dark:text-[var(--color-ink-300)]">
+                <dt className="font-display text-[1.25rem] font-semibold uppercase tracking-[-0.01em] text-[var(--color-silver-bright)]">{group}</dt>
+                <dd className="mt-2 text-[1rem] leading-[1.65] text-[var(--color-silver)]">
                   {items.join(', ')}
                 </dd>
               </div>
@@ -354,10 +355,10 @@ export default function Home() {
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-9 lg:grid-cols-12 lg:items-end lg:gap-12">
             <div className="reveal lg:col-span-7">
-              <h2 className="text-[2.5rem] font-bold leading-[1.06] tracking-[-0.03em]">
+              <h2 className="text-[2.5rem] font-bold uppercase leading-[1.02] tracking-[-0.02em] text-[var(--color-silver-bright)]">
                 Let&rsquo;s Connect
               </h2>
-              <p className="mt-5 max-w-[56ch] text-[1rem] leading-[1.65] opacity-90">
+              <p className="mt-5 max-w-[56ch] text-[1rem] leading-[1.65] text-[var(--color-silver)]">
                 I&rsquo;m currently open to new opportunities in data science, machine learning, and
                 energy analytics. Feel free to reach out if you&rsquo;d like to collaborate or just
                 say hi!

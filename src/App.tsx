@@ -55,7 +55,7 @@ function SkipToContent() {
         e.preventDefault();
         document.getElementById('main-content')?.focus();
       }}
-      className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:rounded-[0.625rem] focus:bg-[var(--color-primary)] focus:px-4 focus:py-2 focus:font-medium focus:text-white focus:shadow-lg"
+      className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:rounded-[4px] focus:border focus:border-[var(--color-silver)] focus:bg-[var(--color-doom)] focus:px-4 focus:py-2 focus:font-ui focus:font-semibold focus:uppercase focus:tracking-[0.08em] focus:text-[var(--color-silver-bright)] focus:shadow-lg"
       style={{ zIndex: 'var(--z-overlay)' }}
     >
       Skip to main content
