@@ -275,9 +275,16 @@
       height: 100%;
       margin: 0;
       object-position: 35% 25%;
-      mask-image: linear-gradient(to right, transparent 4%, rgb(0 0 0 / 0.12) 15%, black 49%),
-                  linear-gradient(to top, transparent 1%, black 24%);
-      mask-composite: intersect;
+    }
+
+    .masthead::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(to right, var(--color-forest) 47%, transparent 73%),
+        linear-gradient(to top, var(--color-forest), transparent 24%);
     }
   }
 
