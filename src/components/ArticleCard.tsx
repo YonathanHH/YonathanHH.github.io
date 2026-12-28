@@ -12,26 +12,26 @@ import { ArrowRight } from 'lucide-react';
  */
 export default function ArticleCard({ article }: { article: Article }) {
   return (
-    <article className="reveal group surface-card mt-4 p-5 sm:p-6">
+    <article className="reveal group border-t rule">
       <Link
         to={`/articles/${article.id}`}
-        className="grid grid-cols-1 items-start gap-5 md:grid-cols-[minmax(0,1fr)_17rem] md:gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]"
+        className="grid grid-cols-1 items-start gap-5 py-8 md:grid-cols-[minmax(0,1fr)_17rem] md:gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]"
       >
         <div className="order-2 md:order-1">
-          <p className="flex items-center gap-3 font-ui text-xs uppercase tracking-[0.1em] text-[var(--color-steel)]">
+          <p className="flex items-center gap-3 font-mono text-xs text-[var(--color-ink-500)]">
             <span>{article.date}</span>
             <span>{article.readTime}</span>
           </p>
 
-          <h2 className="mt-3 font-display text-[1.375rem] font-semibold uppercase leading-[1.2] tracking-[-0.01em] text-balance text-[var(--color-silver-bright)] sm:text-[1.625rem]">
+          <h2 className="mt-3 text-[1.625rem] font-bold leading-[1.25] tracking-[-0.018em] text-balance transition-colors duration-200 group-hover:text-[var(--color-primary-text)] sm:text-3xl">
             {article.title}
           </h2>
 
-          <p className="mt-3 max-w-[62ch] text-[0.9375rem] leading-[1.65] text-[var(--color-silver)]">
+          <p className="mt-3 max-w-[62ch] text-[0.9375rem] leading-[1.65] text-[var(--color-ink-600)]">
             {article.summary}
           </p>
 
-          <span className="mt-5 inline-flex items-center gap-1.5 font-ui text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-silver)] transition-colors duration-200 group-hover:text-[var(--color-silver-bright)]">
+          <span className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[var(--color-primary-text)]">
             Read article
             <ArrowRight
               size={14}
@@ -42,7 +42,7 @@ export default function ArticleCard({ article }: { article: Article }) {
           </span>
         </div>
 
-        <div className="order-1 aspect-[2/1] w-full overflow-hidden rounded-[4px] border border-[var(--color-gunmetal)] bg-[var(--color-latveria)] md:order-2">
+        <div className="r-frame order-1 aspect-[2/1] w-full overflow-hidden bg-[var(--color-ink-100)] md:order-2">
           <img
             src={article.image}
             alt=""
@@ -50,7 +50,7 @@ export default function ArticleCard({ article }: { article: Article }) {
             height={320}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            className="h-full w-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             referrerPolicy="no-referrer"
           />
         </div>

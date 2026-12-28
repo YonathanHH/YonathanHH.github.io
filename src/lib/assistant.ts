@@ -824,10 +824,11 @@ function answerFromProject(project: Project, terms: QueryTerm[]): AssistantReply
     text: [
       `**${project.title}** · ${project.category}`,
       summarize(project.description, terms, 2),
-      `Stack: ${project.stack.join(', ')}. [Source code](${project.github})`,
+      `Stack: ${project.stack.join(', ')}.`,
+      project.github ? `[Source code](${project.github})` : 'The source code is private.',
     ].join('\n\n'),
-    route: '/projects',
-    routeLabel: 'Browse projects',
+    route: `/projects?q=${encodeURIComponent(project.title)}`,
+    routeLabel: 'View project',
   };
 }
 
@@ -1282,7 +1283,7 @@ const SKILL_GROUP_ID: Record<string, string> = {
 function answerProjectId(project: Project): AssistantReply {
   const links = [
     project.website ? `[Buka aplikasi](${project.website})` : null,
-    `[Kode sumber](${project.github})`,
+    project.github ? `[Kode sumber](${project.github})` : 'Kode sumber bersifat privat.',
   ].filter((link): link is string => Boolean(link));
 
   return {
@@ -1292,8 +1293,8 @@ function answerProjectId(project: Project): AssistantReply {
       bullets(links),
       'Detail lengkap ada di halaman proyek.',
     ].join('\n\n'),
-    route: '/projects',
-    routeLabel: 'Buka semua proyek',
+    route: `/projects?q=${encodeURIComponent(project.title)}`,
+    routeLabel: 'Lihat proyek',
   };
 }
 

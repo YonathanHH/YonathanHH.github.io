@@ -1,10 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { MessageCircle, Send, X, ArrowUpRight, Sparkles, RotateCcw } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import { askAssistant, warmAssistant } from '../lib/assistant';
-import { scrollToDoomsday, setDoomsdayUnlocked } from '../lib/doomsday';
 import './PortfolioChatbot.css';
 
 type Message = {
@@ -13,8 +11,6 @@ type Message = {
   text: string;
   route?: string;
   routeLabel?: string;
-  /** Marks the Doom takeover reply, which carries its own action chips. */
-  doom?: boolean;
 };
 
 /**
@@ -83,82 +79,8 @@ function makeWelcome(locale: Locale): Message {
  *  make the visitor wait for a search that already finished. */
 const THINKING_MS = 260;
 
-/* --------------------------------------------------------------------------
-   A Doom easter egg, hidden inside the composer.
-
-   The asset lives in public/image, like every other project image, and is
-   referenced from the site root. GitHub Pages serves the portfolio at the
-   domain root and the routes live behind a hash, so this path resolves to the
-   same file on the dev server and in the deployed build.
-   ------------------------------------------------------------------------ */
-const DOOM_IMAGE = '/image/doom.png';
-
-/** The overlay runs for this long, then unmounts and leaves nothing behind. */
-const DOOM_ANIMATION_MS = 1600;
-
-const DOOM_REPLY =
-  "You dare summon Doom within Yonathan's domain? Very well. While lesser minds guess at the surface, Yonathan models the geothermal subsurface and commands machine learning systems with Latverian precision. Inspect his Projects archive if you seek proof of competence.";
-
-/** Whole words only, so "kingdom" or "doomsday-ish" prose is not a summon. */
-const DOOM_KEYWORD =
-  /(?:^|\s)(?:doom|doomsday|latveria|victor\s+von\s+doom|doctor\s+doom|dr\s+doom)(?=\s|$)/;
-
-function isDoomSummons(text: string): boolean {
-  return DOOM_KEYWORD.test(text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim());
-}
-
-function prefersReducedMotion(): boolean {
-  if (typeof window === 'undefined' || !window.matchMedia) return false;
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
 function makeId(prefix: string) {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-}
-
-/**
- * doom.png is decorative here, and its absence must not break anything: if the
- * file cannot load, the image removes itself and the themed panel remains.
- */
-function DoomImage({ className }: { className: string }) {
-  const [broken, setBroken] = useState(false);
-  if (broken) return null;
-
-  return (
-    <img
-      className={className}
-      src={DOOM_IMAGE}
-      alt=""
-      aria-hidden="true"
-      loading="eager"
-      decoding="async"
-      onError={() => setBroken(true)}
-    />
-  );
-}
-
-/**
- * The 1.6s takeover: a Latverian vignette, a metallic scanline sweep, and Doom
- * rising in the centre. It is pointer-events: none, portals to the body so the
- * widget's stacking context cannot clip it, and unmounts itself on a timer so
- * no overlay is left over the page.
- */
-function DoomSequence({ onDone }: { onDone: () => void }) {
-  const done = useRef(onDone);
-  done.current = onDone;
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => done.current(), DOOM_ANIMATION_MS);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  return createPortal(
-    <div className="portfolio-chatbot__doom-overlay" aria-hidden="true">
-      <div className="portfolio-chatbot__doom-scanline" />
-      <DoomImage className="portfolio-chatbot__doom-figure" />
-    </div>,
-    document.body,
-  );
 }
 
 // Answers link out to repositories, LinkedIn, and email; those should not
@@ -180,9 +102,6 @@ export default function PortfolioChatbot() {
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Message[]>(() => [makeWelcome(locale)]);
   const [isThinking, setIsThinking] = useState(false);
-  const [isDoom, setIsDoom] = useState(false);
-  // 0 means no overlay; each summon increments it, which remounts the sequence.
-  const [doomFlash, setDoomFlash] = useState(0);
 
   const toggleButtonRef = useRef<HTMLButtonElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -250,29 +169,6 @@ export default function PortfolioChatbot() {
       appendMessage({ id: makeId('user'), role: 'user', text: trimmed });
       setInput('');
       setIsOpen(true);
-
-      // The easter egg answers here, before the knowledge base is consulted, so
-      // no lookup or reply timer ever runs for a summon.
-      if (isDoomSummons(trimmed)) {
-        if (replyTimerRef.current) window.clearTimeout(replyTimerRef.current);
-        setIsThinking(false);
-        setIsDoom(true);
-
-        // Unlock first so the band is mounted by the time the entrance ends and
-        // the scroll runs. The flag keeps it there for the rest of the session.
-        setDoomsdayUnlocked(true);
-
-        if (prefersReducedMotion()) {
-          // No entrance to wait for, so jump straight to the band.
-          scrollToDoomsday();
-        } else {
-          setDoomFlash((flash) => flash + 1);
-        }
-
-        appendMessage({ id: makeId('bot'), role: 'bot', text: DOOM_REPLY, doom: true });
-        return;
-      }
-
       setIsThinking(true);
 
       // The answer is already in hand; the pause is only so the reply does not
@@ -312,34 +208,13 @@ export default function PortfolioChatbot() {
     inputRef.current?.focus();
   };
 
-  // Releases the takeover: normal theme, normal transcript, no overlay.
-  const restoreStandard = () => {
-    setIsDoom(false);
-    setDoomFlash(0);
-    resetConversation();
-  };
-
-  const inspectProjects = () => {
-    restoreStandard();
-    handleNavigate('/projects');
-  };
-
-  // The band lives on the landing page, so come back to it first if the visitor
-  // is elsewhere. scrollToDoomsday waits for the section to mount.
-  const jumpToCountdown = () => {
-    setDoomsdayUnlocked(true);
-    setIsOpen(false);
-    if (location.pathname !== '/') navigate('/');
-    scrollToDoomsday();
-  };
-
   return (
     <div className="portfolio-chatbot">
       {isOpen && (
         <section
           ref={panelRef}
           id="portfolio-chatbot-panel"
-          className={`portfolio-chatbot__panel${isDoom ? ' portfolio-chatbot__panel--doom' : ''}`}
+          className="portfolio-chatbot__panel"
           role="dialog"
           aria-modal="false"
           aria-labelledby="portfolio-chatbot-title"
@@ -347,50 +222,24 @@ export default function PortfolioChatbot() {
           aria-label={copy.panelLabel}
         >
           <header className="portfolio-chatbot__header">
-            {isDoom ? (
-              <div className="portfolio-chatbot__doom-head">
-                <span className="portfolio-chatbot__doom-avatar">
-                  <DoomImage className="portfolio-chatbot__doom-avatar-image" />
-                </span>
-                <div>
-                  <h2 id="portfolio-chatbot-title" className="portfolio-chatbot__title">
-                    DOOM // LATVERIAN ARCHIVE
-                  </h2>
-                  <p id="portfolio-chatbot-subtitle" className="portfolio-chatbot__subtitle">
-                    Telemetry seized. The archive answers to Doom.
-                  </p>
-                </div>
-              </div>
-            ) : (
-              <div>
-                <h2 id="portfolio-chatbot-title" className="portfolio-chatbot__title">
-                  {copy.title}
-                </h2>
-                <p id="portfolio-chatbot-subtitle" className="portfolio-chatbot__subtitle">
-                  {copy.subtitle}
-                </p>
-              </div>
-            )}
+            <div>
+              <h2 id="portfolio-chatbot-title" className="portfolio-chatbot__title">
+                {copy.title}
+              </h2>
+              <p id="portfolio-chatbot-subtitle" className="portfolio-chatbot__subtitle">
+                {copy.subtitle}
+              </p>
+            </div>
 
             <div className="flex items-center gap-1">
-              {isDoom ? (
-                <button
-                  type="button"
-                  className="portfolio-chatbot__doom-reset"
-                  onClick={restoreStandard}
-                >
-                  [Reset]
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className="portfolio-chatbot__icon-button"
-                  aria-label={copy.reset}
-                  onClick={resetConversation}
-                >
-                  <RotateCcw size={17} />
-                </button>
-              )}
+              <button
+                type="button"
+                className="portfolio-chatbot__icon-button"
+                aria-label={copy.reset}
+                onClick={resetConversation}
+              >
+                <RotateCcw size={17} />
+              </button>
               <button
                 type="button"
                 className="portfolio-chatbot__icon-button"
@@ -426,32 +275,6 @@ export default function PortfolioChatbot() {
                   <div>{message.text}</div>
                 )}
 
-                {message.doom && (
-                  <div className="portfolio-chatbot__doom-actions">
-                    <button
-                      type="button"
-                      className="portfolio-chatbot__doom-action"
-                      onClick={inspectProjects}
-                    >
-                      {'Inspect Projects ->'}
-                    </button>
-                    <button
-                      type="button"
-                      className="portfolio-chatbot__doom-action"
-                      onClick={jumpToCountdown}
-                    >
-                      {'Jump to Countdown ->'}
-                    </button>
-                    <button
-                      type="button"
-                      className="portfolio-chatbot__doom-action"
-                      onClick={restoreStandard}
-                    >
-                      Restore Standard Terminal
-                    </button>
-                  </div>
-                )}
-
                 {message.role === 'bot' && message.route && message.routeLabel && (
                   <button
                     type="button"
@@ -476,23 +299,20 @@ export default function PortfolioChatbot() {
             )}
           </div>
 
-          {/* The takeover replaces the suggested prompts with its own chips. */}
-          {!isDoom && (
-            <div className="portfolio-chatbot__suggestions" aria-label={copy.suggestions}>
-              {copy.prompts.map((prompt) => (
-                <button
-                  key={prompt}
-                  type="button"
-                  className="portfolio-chatbot__chip"
-                  onClick={() => respond(prompt)}
-                  disabled={isThinking}
-                >
-                  <Sparkles size={14} />
-                  <span>{prompt}</span>
-                </button>
-              ))}
-            </div>
-          )}
+          <div className="portfolio-chatbot__suggestions" aria-label={copy.suggestions}>
+            {copy.prompts.map((prompt) => (
+              <button
+                key={prompt}
+                type="button"
+                className="portfolio-chatbot__chip"
+                onClick={() => respond(prompt)}
+                disabled={isThinking}
+              >
+                <Sparkles size={14} />
+                <span>{prompt}</span>
+              </button>
+            ))}
+          </div>
 
           <form className="portfolio-chatbot__form" onSubmit={handleSubmit}>
             <input
@@ -515,16 +335,6 @@ export default function PortfolioChatbot() {
             </button>
           </form>
         </section>
-      )}
-
-      {doomFlash > 0 && (
-        <DoomSequence
-          key={doomFlash}
-          onDone={() => {
-            setDoomFlash(0);
-            scrollToDoomsday();
-          }}
-        />
       )}
 
       <button

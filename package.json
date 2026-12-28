@@ -12,6 +12,8 @@
     "test:chat": "tsx scripts/test-assistant.ts"
   },
   "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^6.0.1",
+    "@fontsource-variable/manrope": "^6.0.0",
     "@google/genai": "^1.29.0",
     "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "^4.1.14",

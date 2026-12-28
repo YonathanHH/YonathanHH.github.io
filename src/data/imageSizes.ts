@@ -13,6 +13,15 @@
  * logo is square.
  */
 const LOCAL: Record<string, readonly [number, number]> = {
+  '/image/ari.webp': [800, 400],
+  '/image/somna.webp': [800, 400],
+  '/image/renewables.webp': [800, 400],
+  '/image/mangkepo.webp': [800, 400],
+  '/image/sirkula.webp': [800, 400],
+  '/image/bandung.webp': [800, 400],
+  '/image/grid.webp': [800, 400],
+  '/image/volcano.webp': [800, 400],
+  '/image/mediaprep.webp': [800, 400],
   '/image/anime.png': [868, 768],
   '/image/backtest.png': [1920, 1280],
   '/image/bangkok.png': [1846, 828],

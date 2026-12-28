@@ -3,7 +3,8 @@ export interface Project {
   title: string;
   category: string;
   stack: string[];
-  github: string;
+  /** Only public source URLs belong in the client bundle. */
+  github?: string;
   website?: string;
   description: string;
   featured?: boolean;
@@ -11,6 +12,80 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: "PROJ-036",
+    title: "ARI Respiratory",
+    category: "HealthTech · Android",
+    stack: ["Kotlin", "Android"],
+    description: "An Android app prototype for use with sleep apnea devices. I built the first version in Kotlin to explore how a mobile app could accompany respiratory equipment.",
+    image: "/image/ari.webp",
+  },
+  {
+    id: "PROJ-037",
+    title: "Somna Sleep Assistant",
+    category: "HealthTech · Web Development",
+    stack: ["TypeScript", "Neon", "Vercel"],
+    description: "A web-based sleep assistant built in TypeScript. I deployed Somna on Vercel and used Neon for its database.",
+    image: "/image/somna.webp",
+  },
+  {
+    id: "PROJ-038",
+    title: "Global Renewable Energy Explorer",
+    category: "Data Analysis · Energy",
+    stack: ["TypeScript"],
+    description: "An interactive web app for exploring global renewable energy data. The project brings energy research and web development together in a visual guide to the data.",
+    image: "/image/renewables.webp",
+  },
+  {
+    id: "PROJ-039",
+    title: "MangKepo",
+    category: "Business Intelligence · Automation",
+    stack: ["Python"],
+    description: "A Python tool that investigates the business environment. MangKepo gathers findings about a business and its surroundings, and Asep turns them into practical recommendations.",
+    image: "/image/mangkepo.webp",
+  },
+  {
+    id: "PROJ-040",
+    title: "Sirkula",
+    category: "Web Development · Circular Economy",
+    stack: ["TypeScript"],
+    description: "A waste-to-value network for West Java. I built a TypeScript web app around a local question: how can waste from one activity become a resource for another?",
+    image: "/image/sirkula.webp",
+  },
+  {
+    id: "PROJ-041",
+    title: "Bandung Economic Dashboard",
+    category: "Data Analysis · Economics",
+    stack: ["TypeScript"],
+    description: "A dashboard for exploring economic indicators in Bandung. I built it as a technical assessment focused on presenting city-level economic data.",
+    image: "/image/bandung.webp",
+  },
+  {
+    id: "PROJ-042",
+    title: "Geothermal Reservoir Grid Modelling",
+    category: "Energy · Teaching",
+    stack: ["Python", "PyTOUGH", "TOUGH2"],
+    github: "https://github.com/YonathanHH/Teaching_AM2024",
+    description: "I developed these teaching scripts as a teaching assistant at Reykjavik University in 2024. They guide students through building and refining a numerical grid for geothermal reservoir simulation.",
+    image: "/image/grid.webp",
+  },
+  {
+    id: "PROJ-043",
+    title: "Indonesia Volcanic Field School",
+    category: "Web Development · Geoscience",
+    stack: ["TypeScript"],
+    description: "A website for a summer field school on Indonesian volcanoes. I built the site in TypeScript to introduce the field programme to prospective students.",
+    image: "/image/volcano.webp",
+  },
+  {
+    id: "PROJ-044",
+    title: "MediaPrep Studio",
+    category: "Python App · Audio Processing",
+    stack: ["Python", "PySide6", "FFmpeg"],
+    github: "https://github.com/YonathanHH/Mediaprep",
+    description: "A Windows desktop app for preparing meeting recordings for transcription. It converts batches of M4A files to MP3 and splits long recordings into shorter segments.",
+    image: "/image/mediaprep.webp",
+  },
   {
     id: "PROJ-001",
     title: "Geothermal Asset Transition Tool",

@@ -59,13 +59,13 @@ export default function Projects() {
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
       <header className="arrive max-w-[62ch]">
-        <h1 className="font-display text-[2rem] font-bold uppercase leading-[1.02] tracking-[-0.02em] sm:text-[2.75rem]">
+        <h1 className="text-[2rem] font-bold leading-[1.06] tracking-[-0.03em] sm:text-[2.75rem]">
           All Projects
         </h1>
-        <p className="mt-5 text-[1.0625rem] leading-[1.65] text-[var(--color-silver)]">
+        <p className="mt-5 text-[1.0625rem] leading-[1.65] text-[var(--color-ink-600)]">
           A comprehensive portfolio of my work spanning machine learning, deep learning, data
           analysis, and software engineering.{' '}
-          <span className="font-ui text-[0.9375rem] font-semibold uppercase tracking-[0.06em] text-[var(--color-silver-bright)]">
+          <span className="font-mono text-[0.9375rem] text-[var(--color-primary-text)]">
             {liveCount} of {projects.length}
           </span>{' '}
           projects here are deployed and can be opened in the browser.
@@ -86,7 +86,7 @@ export default function Projects() {
               size={17}
               strokeWidth={1.75}
               aria-hidden="true"
-              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--color-steel)]"
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--color-ink-500)]"
             />
             <input
               id="project-search"
@@ -94,14 +94,14 @@ export default function Projects() {
               value={query}
               onChange={(e) => setParam('q', e.target.value)}
               placeholder="Search by name, stack, or topic"
-              className="w-full rounded-[4px] border border-[var(--color-gunmetal)] bg-[var(--color-latveria)] py-2.5 pl-10 pr-10 font-sans text-sm text-[var(--color-silver-bright)] transition-colors placeholder:text-[var(--color-steel)] hover:border-[var(--color-silver)]/60 focus:border-[var(--color-silver)]"
+              className="w-full rounded-md border border-[var(--color-ink-500)]/30 bg-moss py-2.5 pl-10 pr-10 text-sm text-[var(--color-text-light)] transition-colors placeholder:text-[var(--color-ink-500)] hover:border-[var(--color-ink-500)]/55 focus:border-[var(--color-primary)]"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setParam('q', null)}
                 aria-label="Clear search"
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-[4px] p-2 text-[var(--color-steel)] transition-colors hover:text-[var(--color-silver-bright)]"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-2 text-[var(--color-ink-500)] transition-colors hover:text-[var(--color-primary-text)]"
               >
                 <X size={15} strokeWidth={2} />
               </button>
@@ -149,14 +149,14 @@ export default function Projects() {
       <p
         role="status"
         aria-live="polite"
-        className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 font-ui text-xs uppercase tracking-[0.08em] text-[var(--color-steel)]"
+        className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-[var(--color-ink-500)]"
       >
         Showing {visible.length} of {projects.length} projects
         {isFiltered && (
           <button
             type="button"
             onClick={clearFilters}
-            className="font-semibold text-[var(--color-silver)] underline decoration-[var(--color-silver)]/40 underline-offset-[0.25em] transition-colors hover:text-[var(--color-silver-bright)] hover:decoration-current"
+            className="font-medium text-[var(--color-primary-text)] underline decoration-[var(--color-primary-text)]/35 underline-offset-[0.25em] transition-colors hover:decoration-current"
           >
             Reset filters
           </button>
@@ -170,17 +170,17 @@ export default function Projects() {
           ))}
         </div>
       ) : (
-        <div className="surface-card mt-10 border-dashed px-6 py-20 text-center">
+        <div className="r-surface mt-10 border border-dashed border-[var(--color-ink-500)]/40 px-6 py-20 text-center">
           <Search
             size={28}
             strokeWidth={1.5}
             aria-hidden="true"
-            className="mx-auto text-[var(--color-gunmetal)]"
+            className="mx-auto text-[var(--color-ink-400)]"
           />
-          <p className="mt-5 font-display text-lg font-semibold uppercase tracking-[-0.01em] text-[var(--color-silver-bright)]">
+          <p className="mt-5 text-lg font-bold tracking-[-0.015em]">
             No projects match those filters
           </p>
-          <p className="mx-auto mt-2 max-w-[46ch] text-sm leading-[1.65] text-[var(--color-silver)]">
+          <p className="mx-auto mt-2 max-w-[46ch] text-sm leading-[1.65] text-[var(--color-ink-600)]">
             Try a broader search term, or clear the filters to see all {projects.length} projects.
           </p>
           <button type="button" onClick={clearFilters} className="btn btn-primary mt-7">

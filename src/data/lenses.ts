@@ -11,11 +11,21 @@
  * These are editorial groupings, not a taxonomy claim. The Projects page keeps
  * the fuller discipline list for anyone who wants it.
  */
-export const LENSES = ['Energy', 'Earth', 'Models', 'AI', 'Data'] as const;
+export const LENSES = ['Energy', 'Earth', 'Models', 'AI', 'Data', 'Health', 'Tools'] as const;
 
 export type Lens = (typeof LENSES)[number];
 
 export const PROJECT_LENS: Record<string, Lens> = {
+  'PROJ-036': 'Health',
+  'PROJ-037': 'Health',
+  'PROJ-038': 'Energy',
+  'PROJ-039': 'Data',
+  'PROJ-040': 'Earth',
+  'PROJ-041': 'Data',
+  'PROJ-042': 'Energy',
+  'PROJ-043': 'Earth',
+  'PROJ-044': 'Tools',
+
   // Energy: geothermal, power systems, energy transition, sustainability.
   'PROJ-001': 'Energy',
   'PROJ-002': 'Energy',

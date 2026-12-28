@@ -1,157 +1,109 @@
 @import "tailwindcss";
 
-/* ============================================================================
-   TYPE
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
 
-   Three Google faces, loaded from fonts.googleapis.com in index.html (Oswald,
-   Rajdhani, Inter). No self-hosted face is on the critical path any more, so
-   the old Satoshi and JetBrains Mono preloads are gone.
+@font-face {
+  font-family: Manrope;
+  src: url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
 
-     Oswald   display: H1-H3, the navbar brand, the assistant title
-     Rajdhani UI: labels, buttons, tags, chips, nav items, counters
-     Inter    long-form prose: descriptions, articles, CV entries
-
-   The stacks below name local fallbacks so a blocked font CDN degrades to a
-   readable layout instead of a blank page.
-   ========================================================================= */
 @theme {
-  /* ---- Doctor Doom palette. These are the only colours in the build. ---- */
-  --color-void: #070707; /* primary ground */
-  --color-latveria: #132718; /* raised surface, navbar blur, elevated bands */
-  --color-panel: #0d120e; /* card and panel ground, one step under latveria */
-  --color-doom: #264112; /* brand accent: CTA fill, active indicators, hover */
-  --color-doom-glow: #33571a; /* hover step of the accent fill */
-  --color-gunmetal: #4b4a42; /* borders and muted chrome */
-  --color-steel: #727670; /* secondary text and subtitles */
-  --color-silver: #a8a79f; /* primary text */
-  --color-silver-bright: #f2f2ef; /* high-contrast headings */
+  --color-forest: #192526;
+  --color-sage: #82988B;
+  --color-parchment: #F0EDE4;
+  --color-gold: #CC9A61;
+  --color-moss: #E0E5DB;
+  --color-ink: #34483F;
 
-  /* ---- Legacy token names -----------------------------------------------
-     Kept so existing utility classes and inline styles resolve into the new
-     palette rather than a leftover teal or bone value. */
-  --color-primary: #264112;
-  --color-primary-hover: #33571a;
-  --color-primary-text: #a8a79f; /* accent text must read on #070707 (8.4:1) */
-  --color-bg-light: #070707;
-  --color-bg-dark: #070707;
-  --color-surface-dark: #132718;
-  --color-text-light: #f2f2ef;
-  --color-text-dark: #f2f2ef;
+  --color-bg-light: var(--color-parchment);
+  --color-text-light: var(--color-forest);
+  --color-bg-dark: var(--color-forest);
+  --color-text-dark: var(--color-parchment);
+  --color-surface-dark: var(--color-ink);
+  --color-primary: var(--color-forest);
+  --color-primary-hover: var(--color-ink);
+  --color-primary-text: var(--color-ink);
 
-  --color-ink-950: #070707;
-  --color-ink-900: #0d120e;
-  --color-ink-800: #132718;
-  --color-ink-700: #1b2f1d;
-  --color-ink-600: #a8a79f; /* body copy */
-  --color-ink-500: #727670; /* muted meta */
-  --color-ink-400: #4b4a42; /* borders and icons */
-  --color-ink-300: #a8a79f;
-  --color-ink-200: #d9d9d4;
-  --color-ink-100: #0d120e; /* media placeholder and code well */
-  --color-ink-50: #132718; /* raised band: navbar, footer */
+  /* Shared scale for existing page utilities. */
+  --color-ink-950: var(--color-forest);
+  --color-ink-900: var(--color-forest);
+  --color-ink-800: var(--color-ink);
+  --color-ink-700: var(--color-ink);
+  --color-ink-600: var(--color-ink);
+  --color-ink-500: var(--color-ink);
+  --color-ink-400: var(--color-sage);
+  --color-ink-300: var(--color-moss);
+  --color-ink-200: var(--color-moss);
+  --color-ink-100: var(--color-moss);
+  --color-ink-50: var(--color-moss);
 
-  /* ---- Type stacks ---- */
-  --font-display: "Oswald", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-ui: "Rajdhani", "Oswald", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Rajdhani", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: Manrope, "Segoe UI", Arial, sans-serif;
+  --font-mono: var(--font-sans);
 
-  /* ---- Display sizes. Tight tracking, short leading: title card, not prose. */
-  --text-display-sm: 1.75rem;
-  --text-display-sm--line-height: 1.1;
-  --text-display-sm--letter-spacing: -0.02em;
-  --text-display: 2.5rem;
-  --text-display--line-height: 1.05;
-  --text-display--letter-spacing: -0.02em;
-  --text-display-lg: 3.5rem;
-  --text-display-lg--line-height: 1;
-  --text-display-lg--letter-spacing: -0.02em;
-  --text-display-xl: 4.5rem;
-  --text-display-xl--line-height: 0.96;
-  --text-display-xl--letter-spacing: -0.02em;
-
-  /* One easing curve for the whole site. */
+  --shadow-lift: 0 4px 16px rgb(25 37 38 / 0.10);
+  --shadow-hover: 0 8px 24px rgb(25 37 38 / 0.15);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-
-  /* Elevation is tinted toward the void ground, never pure black. */
-  --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 24px -12px rgb(0 0 0 / 0.7);
-  --shadow-hover: 0 2px 4px rgb(0 0 0 / 0.55), 0 16px 40px -16px rgb(0 0 0 / 0.8);
-
-  /* Documented z scale. Do not add ad-hoc values.
-     10 raised card | 40 sticky nav | 60 floating assistant
-     80 overlay | 90 fixed pointer-events-none layer */
   --z-raised: 10;
   --z-sticky: 40;
   --z-floating: 60;
   --z-overlay: 80;
 }
 
-/* ============================================================================
-   BASE
-   One scheme. The palette is a dark one, so the page declares it instead of
-   following the operating system; a light-scheme visitor gets the same void.
-   ========================================================================= */
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
+    scroll-padding-top: 5rem;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    overflow-wrap: anywhere;
+  }
+
+  code, kbd {
+    font-family: ui-monospace, monospace;
   }
 
   body {
-    background-color: var(--color-void);
-    color: var(--color-silver);
+    background-color: var(--color-bg-light);
+    color: var(--color-text-light);
     font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.6;
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
-    @apply antialiased;
+    @apply antialiased transition-colors duration-300;
   }
 
-  /* Marvel Studios title card: condensed, heavy, tight. */
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--color-silver-bright);
-  }
-
-  /* Rajdhani carries short UI words, not prose. */
-  button,
-  input,
-  select,
-  textarea {
-    font-family: var(--font-ui);
-    font-weight: 500;
-  }
-
-  /* Figures line up when they are set in the tabular figures of the UI face. */
   .font-mono,
-  .font-ui,
   code,
   kbd {
-    font-variant-numeric: tabular-nums;
+    font-variant-ligatures: none;
     font-feature-settings: "tnum" 1;
   }
 
-  /* A single, consistent focus ring for every interactive element. */
+  /* A single, consistent focus ring for every interactive element. Keyboard
+     users get a visible target; pointer users are not shown an outline. */
   :focus-visible {
-    outline: 2px solid var(--color-silver);
+    outline: 2px solid var(--color-primary);
     outline-offset: 3px;
     border-radius: 0.25rem;
   }
 
   ::selection {
-    background-color: color-mix(in srgb, var(--color-doom) 70%, transparent);
-    color: var(--color-silver-bright);
+    background-color: color-mix(in srgb, var(--color-primary) 25%, transparent);
   }
 
   /* Images that fail to load (external OpenGraph cards, remote logos) sit on a
-     dark plate instead of a broken icon on white. */
+     tinted placeholder instead of a broken-icon on white. */
   img {
-    background-color: var(--color-latveria);
+    background-color: color-mix(in srgb, var(--color-primary) 6%, transparent);
   }
 }
 
@@ -160,16 +112,15 @@
    Small, shared, used across pages so a radius or a rule is decided once.
    ========================================================================= */
 @layer components {
-  /* ---- Shape system. Chamfered, not pill: 4px interactive, 6px surface. ---- */
   .r-interactive {
-    border-radius: 4px;
+    border-radius: 0.375rem;
   }
   .r-surface,
   .r-frame {
-    border-radius: 6px;
+    border-radius: 0.5rem;
   }
   .r-pill {
-    border-radius: 4px;
+    border-radius: 9999px;
   }
 
   /* ---- Vertical rhythm. Two widths, both explicit. ---------------------- */
@@ -180,40 +131,24 @@
     @apply py-12 md:py-16;
   }
 
-  /* ---- UI label. Rajdhani, uppercase, wide tracking. -------------------- */
   .label {
-    font-family: var(--font-ui);
+    font-family: var(--font-mono);
     font-size: 0.75rem;
     line-height: 1.2;
-    font-weight: 600;
-    letter-spacing: 0.16em;
+    font-weight: 500;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--color-steel);
   }
 
-  /* ---- Hairline. Gunmetal by default, silver on hover. ------------------ */
+  /* ---- Hairline. One weight, one colour, both schemes. ------------------ */
   .rule {
-    border-color: var(--color-gunmetal);
-    transition: border-color 200ms var(--ease-out-expo);
-  }
-  .hairline {
-    border-color: var(--color-gunmetal);
-    transition: border-color 200ms var(--ease-out-expo);
-  }
-  .hairline:hover {
-    border-color: var(--color-silver);
+    border-color: color-mix(in srgb, var(--color-sage) 65%, transparent);
   }
 
-  /* ---- Buttons ---------------------------------------------------------- */
+  /* ---- Buttons ----------------------------------------------------------- */
   .btn {
-    @apply inline-flex select-none items-center justify-center gap-2 whitespace-nowrap px-5 py-2.5;
-    border-radius: 4px;
-    font-family: var(--font-ui);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    border: 1px solid transparent;
+    @apply inline-flex select-none items-center justify-center gap-2 whitespace-nowrap px-5 py-2.5 text-sm font-medium;
+    border-radius: 0.375rem;
     transition: background-color 200ms var(--ease-out-expo),
       border-color 200ms var(--ease-out-expo), color 200ms var(--ease-out-expo),
       transform 200ms var(--ease-out-expo), box-shadow 200ms var(--ease-out-expo);
@@ -222,202 +157,185 @@
     transform: translateY(1px) scale(0.985);
   }
 
-  /* Doom cloak fill with a metallic edge. The glow is the cloak green, not a
-     neutral shadow: the accent should look lit from the plate, not lifted off
-     the page. */
+  /* Flat. A button that sits in the document does not float, so it carries no
+     shadow and no glow; only the fill changes on hover. Elevation is reserved
+     for things that genuinely overlap the page, which here means the assistant
+     overlay and nothing else. */
   .btn-primary {
-    background-color: var(--color-doom);
-    border-color: var(--color-silver);
-    color: var(--color-silver-bright);
+    background-color: var(--color-primary);
+    color: var(--color-parchment);
   }
   .btn-primary:hover {
-    background-color: var(--color-doom-glow);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-silver) 45%, transparent),
-      0 0 24px -4px rgb(38 65 18 / 0.9);
+    background-color: var(--color-primary-hover);
   }
 
+
   .btn-ghost {
-    border-color: var(--color-gunmetal);
-    color: var(--color-silver);
+    border: 1px solid color-mix(in srgb, var(--color-ink-500) 40%, transparent);
+    color: inherit;
     background-color: transparent;
   }
   .btn-ghost:hover {
-    border-color: var(--color-silver);
-    color: var(--color-silver-bright);
-    background-color: color-mix(in srgb, var(--color-doom) 55%, transparent);
+    border-color: var(--color-primary);
+    background-color: color-mix(in srgb, var(--color-primary) 7%, transparent);
   }
 
   /* ---- Chips (filter controls) ------------------------------------------ */
   .chip {
-    @apply inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5;
-    border-radius: 4px;
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-sm font-medium;
+    border-radius: 0.375rem;
     border: 1px solid transparent;
-    font-family: var(--font-ui);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.01em;
     transition: background-color 180ms var(--ease-out-expo),
       border-color 180ms var(--ease-out-expo), color 180ms var(--ease-out-expo);
   }
   .chip-idle {
-    border-color: var(--color-gunmetal);
-    color: var(--color-steel);
+    border-color: color-mix(in srgb, var(--color-ink-500) 26%, transparent);
+    color: var(--color-ink-600);
   }
   .chip-idle:hover {
-    border-color: var(--color-silver);
-    color: var(--color-silver-bright);
-    background-color: color-mix(in srgb, var(--color-doom) 45%, transparent);
+    border-color: color-mix(in srgb, var(--color-primary) 55%, transparent);
+    color: var(--color-primary-text);
+    background-color: color-mix(in srgb, var(--color-primary) 6%, transparent);
   }
+
   .chip-active {
-    background-color: var(--color-doom);
-    border-color: var(--color-silver);
-    color: var(--color-silver-bright);
-  }
-  .chip-active:hover {
-    background-color: var(--color-doom-glow);
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-parchment);
   }
 
-  /* ---- Nav item ---------------------------------------------------------
-     The page marker is driven off [aria-current="page"] rather than a class,
-     so the semantics and the styling cannot drift apart. It grows from the
-     centre of the item instead of being drawn in each item's own colour. */
+  .brand-nav, .brand-footer, .masthead, .band-brand {
+    --color-ink-500: var(--color-moss);
+    --color-ink-600: var(--color-moss);
+    --color-primary-text: var(--color-gold);
+    --color-text-light: var(--color-parchment);
+    background: var(--color-bg-dark);
+    color: var(--color-text-dark);
+  }
+
+  :is(.brand-nav, .brand-footer, .masthead, .band-brand) :focus-visible {
+    outline-color: var(--color-gold);
+  }
+
+  .brand-nav {
+    border-block-end: 1px solid color-mix(in srgb, var(--color-sage) 35%, transparent);
+  }
+
+  .brand-footer {
+    border-top: 1px solid var(--color-sage);
+  }
+
   .nav-link {
-    position: relative;
-    padding: 0.55rem 0.75rem;
-    font-family: var(--font-ui);
-    font-size: 0.875rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-steel);
-    transition: color 200ms var(--ease-out-expo);
-  }
-  .nav-link::after {
-    content: '';
-    position: absolute;
-    left: 0.75rem;
-    right: 0.75rem;
-    bottom: -1px;
-    height: 2px;
-    border-radius: 0;
-    background-color: var(--color-gunmetal);
-    transform: scaleX(0);
-    transition: transform 300ms var(--ease-out-expo),
-      background-color 200ms var(--ease-out-expo);
-  }
-  .nav-link:hover {
-    color: var(--color-silver-bright);
-  }
-  .nav-link:hover::after {
-    transform: scaleX(1);
-    background-color: var(--color-silver);
-  }
-  .nav-link[aria-current='page'] {
-    color: var(--color-silver-bright);
-  }
-  .nav-link[aria-current='page']::after {
-    transform: scaleX(1);
-    background-color: var(--color-silver);
-    box-shadow: 0 2px 0 0 var(--color-doom),
-      0 0 16px -2px rgb(38 65 18 / 0.95);
+    padding: 0.65rem 0.9rem;
+    font-size: 0.925rem;
+    font-weight: 500;
+    transition: color 180ms ease;
   }
 
-  /* ---- Tag (stack pills, read-only) ------------------------------------- */
+  .nav-link:is(:hover, [aria-current]) {
+    color: var(--color-gold);
+  }
+
+  .brand-nav [aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 0.55rem;
+  }
+
+  .masthead h1 {
+    font-size: clamp(2.5rem, 12.5vw, 5rem);
+  }
+
+  .masthead {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .field-portrait {
+    display: block;
+    width: 100%;
+    height: clamp(19rem, 85vw, 26rem);
+    object-fit: cover;
+    object-position: 45% 24%;
+    mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+    margin-bottom: -1.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .masthead h1 { font-size: min(7.8vw, 6.75rem); }
+
+    .field-portrait {
+      position: absolute;
+      inset-block: 0;
+      right: 0;
+      z-index: -1;
+      width: 55%;
+      height: 100%;
+      margin: 0;
+      object-position: 35% 25%;
+    }
+
+    .masthead::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(to right, var(--color-forest) 47%, transparent 73%),
+        linear-gradient(to top, var(--color-forest), transparent 24%);
+    }
+  }
+
   .tag {
     @apply inline-flex items-center whitespace-nowrap px-2 py-1;
-    border-radius: 4px;
-    font-family: var(--font-ui);
+    border-radius: 0.375rem;
+    font-family: var(--font-mono);
     font-size: 0.75rem;
-    font-weight: 500;
     line-height: 1.3;
-    letter-spacing: 0.04em;
-    color: var(--color-steel);
-    border: 1px solid var(--color-gunmetal);
-    background-color: color-mix(in srgb, var(--color-latveria) 70%, transparent);
-    transition: border-color 180ms var(--ease-out-expo), color 180ms var(--ease-out-expo);
-  }
-  .group:hover .tag {
-    border-color: color-mix(in srgb, var(--color-silver) 60%, var(--color-gunmetal));
-    color: var(--color-silver);
+    color: var(--color-ink-600);
+    background-color: color-mix(in srgb, var(--color-ink-500) 10%, transparent);
   }
 
   /* ---- Surfaces --------------------------------------------------------- */
   .plate {
-    background-color: var(--color-latveria);
-    border: 1px solid var(--color-gunmetal);
-    border-radius: 6px;
-    transition: border-color 200ms var(--ease-out-expo);
-  }
-  .plate:hover {
-    border-color: var(--color-silver);
+    background-color: var(--color-parchment);
+    border: 1px solid color-mix(in srgb, var(--color-ink-500) 16%, transparent);
+    border-radius: 0.5rem;
   }
 
-  /* Card surface: latverian green plate, gunmetal rule, silver on hover. */
-  .surface-card {
-    background-color: var(--color-panel);
-    border: 1px solid var(--color-gunmetal);
-    border-radius: 6px;
-    transition: border-color 200ms var(--ease-out-expo),
-      background-color 200ms var(--ease-out-expo),
-      box-shadow 200ms var(--ease-out-expo);
-  }
-  .surface-card:hover {
-    border-color: var(--color-silver);
-    background-color: var(--color-latveria);
-    box-shadow: 0 0 28px -18px rgb(38 65 18 / 0.9);
-  }
-
-  /* ---- Underlined link with a rule that thickens on hover -------------- */
+  /* ---- Underlined link with a rule that grows from the left ------------- */
   .link {
-    color: var(--color-silver);
+    color: var(--color-primary-text);
     font-weight: 500;
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.25em;
-    text-decoration-color: color-mix(in srgb, var(--color-silver) 45%, transparent);
-    transition: color 180ms var(--ease-out-expo),
-      text-decoration-color 180ms var(--ease-out-expo);
+    text-decoration-color: color-mix(in srgb, var(--color-primary-text) 35%, transparent);
+    transition: text-decoration-color 180ms var(--ease-out-expo);
   }
   .link:hover {
-    color: var(--color-silver-bright);
     text-decoration-color: currentColor;
     text-decoration-thickness: 2px;
   }
 
-  /* ---- The one full-bleed brand block -------------------------------- */
-  .band-brand {
-    background-color: var(--color-latveria);
-    border-top: 1px solid var(--color-gunmetal);
-    border-bottom: 1px solid var(--color-gunmetal);
-    color: var(--color-silver);
-    background-image: linear-gradient(
-      180deg,
-      rgb(38 65 18 / 0.35) 0%,
-      rgb(7 7 7 / 0) 60%
-    );
-  }
-
   .btn-on-brand {
-    background-color: var(--color-doom);
-    border-color: var(--color-silver);
-    color: var(--color-silver-bright);
+    background-color: var(--color-gold);
+    color: var(--color-forest);
+    font-weight: 700;
   }
   .btn-on-brand:hover {
-    background-color: var(--color-doom-glow);
-    box-shadow: 0 0 24px -4px rgb(38 65 18 / 0.9);
+    background-color: var(--color-parchment);
   }
 
-  /* Quiet channel list, used under the single contact action. */
   .channel-link {
+    /* min-height rather than padding: these sit in a wrapping row, and a real
+       2rem box keeps the pointer target honest without the row growing. */
     display: inline-flex;
     align-items: center;
     min-height: 2rem;
-    font-family: var(--font-ui);
     font-size: 1rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: inherit;
     opacity: 0.9;
     text-decoration-line: underline;
@@ -428,7 +346,6 @@
   }
   .channel-link:hover {
     opacity: 1;
-    color: var(--color-silver-bright);
     text-decoration-color: currentColor;
   }
 
@@ -436,12 +353,12 @@
      Article bodies arrive as markdown through react-markdown. These rules
      write the typography directly instead of layering the typography plugin on
      top, so every heading, quote and rule lands in the same palette as the
-     rest of the page. */
+     rest of the page rather than in the plugin's own two grays. */
   .article-body {
-    font-family: var(--font-sans);
+    overflow-wrap: anywhere;
     font-size: 1.0625rem;
     line-height: 1.75;
-    color: var(--color-silver);
+    color: var(--color-ink-600);
   }
 
   .article-body > * + * {
@@ -451,13 +368,13 @@
   .article-body h2,
   .article-body h3,
   .article-body h4 {
-    color: var(--color-silver-bright);
-    font-family: var(--font-display);
-    font-weight: 600;
+    color: var(--color-text-light);
+    font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.25;
     text-wrap: balance;
   }
+
   .article-body h2 {
     margin-top: 2.2em;
     font-size: 1.5rem;
@@ -472,20 +389,19 @@
   }
 
   .article-body strong {
-    color: var(--color-silver-bright);
-    font-weight: 600;
+    color: var(--color-text-light);
+    font-weight: 700;
   }
 
   .article-body a {
-    color: var(--color-silver);
+    color: var(--color-primary-text);
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.25em;
-    text-decoration-color: color-mix(in srgb, var(--color-silver) 45%, transparent);
+    text-decoration-color: color-mix(in srgb, var(--color-primary-text) 35%, transparent);
     transition: text-decoration-color 180ms var(--ease-out-expo);
   }
   .article-body a:hover {
-    color: var(--color-silver-bright);
     text-decoration-color: currentColor;
   }
 
@@ -503,49 +419,46 @@
     margin-top: 0.5em;
   }
   .article-body li::marker {
-    color: var(--color-doom);
+    color: var(--color-primary-text);
   }
 
   .article-body blockquote {
-    border-left: 2px solid var(--color-doom);
+    border-left: 2px solid var(--color-primary);
     padding-left: 1.15em;
-    color: var(--color-silver-bright);
+    color: var(--color-text-light);
     font-style: italic;
   }
 
   .article-body code {
-    font-family: var(--font-ui);
-    font-size: 0.9em;
+    font-size: 0.875em;
     padding: 0.15em 0.4em;
-    border-radius: 4px;
-    background-color: var(--color-latveria);
-    border: 1px solid var(--color-gunmetal);
+    border-radius: 0.375rem;
+    background-color: color-mix(in srgb, var(--color-ink-500) 12%, transparent);
   }
 
   .article-body pre {
     overflow-x: auto;
     padding: 1.1em 1.25em;
-    border-radius: 6px;
-    background-color: var(--color-panel);
-    border: 1px solid var(--color-gunmetal);
+    border-radius: 0.5rem;
+    background-color: var(--color-ink-100);
     font-size: 0.8125rem;
     line-height: 1.7;
   }
+
   .article-body pre code {
     padding: 0;
-    border: 0;
     background: none;
     font-size: inherit;
   }
 
   .article-body img {
-    border-radius: 6px;
+    border-radius: 0.5rem;
     width: 100%;
   }
 
   .article-body hr {
     border: 0;
-    border-top: 1px solid var(--color-gunmetal);
+    border-top: 1px solid color-mix(in srgb, var(--color-sage) 65%, transparent);
     margin: 2.5em 0;
   }
 
@@ -556,23 +469,37 @@
   }
   .article-body th,
   .article-body td {
-    border-bottom: 1px solid var(--color-gunmetal);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink-500) 24%, transparent);
     padding: 0.6em 0.5em;
     text-align: left;
   }
   .article-body th {
-    color: var(--color-silver-bright);
-    font-family: var(--font-ui);
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    color: var(--color-text-light);
+    font-weight: 700;
   }
+
 }
 
 /* ============================================================================
    MOTION
-   Transform/opacity only, and everything is inside prefers-reduced-motion:
-   no-preference, so the reduced case is the untouched, fully visible document.
+
+   MOTION_INTENSITY 5. Everything here is transform/opacity only, and every
+   rule is inside prefers-reduced-motion: no-preference, so the reduced case is
+   the untouched, fully visible document.
+
+   Two hard constraints shaped what is below.
+
+   ONE. No rule may leave content invisible in a state the browser can paint.
+   The previous build set opacity:0 in a React initial prop and lifted it from
+   an IntersectionObserver, which left whole sections blank in any render path
+   where the observer never fired. The scroll settle here is therefore
+   TRANSFORM ONLY. Off screen it holds a 16px offset, which is indistinguishable
+   from ordinary section padding, and it is never transparent. That matters for
+   more than screenshots: printing to PDF and "save as PDF" both lay the page
+   out past the viewport, so an opacity-based reveal prints an empty document.
+
+   TWO. No animation runtime. The reveal is a CSS view() timeline: it runs off
+   the main thread, so it costs no INP, and it needs no JavaScript at all.
    ========================================================================= */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -583,6 +510,9 @@
     }
   }
 
+  /* Hero and page-header entrance. Load-triggered, not scroll-triggered,
+     because this content is already in view when the page arrives. Short and
+     front-loaded so a capture taken right after load catches it settled. */
   .arrive {
     animation: arrive-fade 520ms var(--ease-out-expo) both;
   }
@@ -621,8 +551,12 @@
 }
 
 /* Print and PDF export lay the page out past the viewport, so nothing may be
-   left mid-animation. */
+   left mid-animation. Belt and braces on top of the transform-only rule. */
 @media print {
+  .brand-nav, .brand-footer, .portfolio-chatbot {
+    display: none !important;
+  }
+
   .reveal,
   .arrive {
     animation: none !important;
