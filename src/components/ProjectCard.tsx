@@ -12,17 +12,6 @@ import { Project } from '../data/projects';
 export default function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="reveal group flex h-full min-w-0 flex-col">
-      {/* No overlay, no badge. The frame is the card's only chrome, and the
-          deployed state is stated in the metadata row as text rather than
-          printed on top of the screenshot.
-
-          The 2:1 frame is a system decision, not a per-card one. The 27 local
-          screenshots run from 0.97:1 to 3.27:1 and the nine GitHub cards are
-          exactly 2:1, with the repository name set at the left edge. At 2:1
-          with top anchoring, the sixteen images between 1.7:1 and 2.1:1 crop by
-          nothing worth measuring and the tall screenshots keep their header
-          instead of their middle. A 16:10 frame cut the repository name off
-          every GitHub card. */}
       <div className="r-frame relative aspect-[2/1] w-full overflow-hidden bg-[var(--color-ink-100)]">
         {project.website ? (
           <a
@@ -103,16 +92,20 @@ export default function ProjectCard({ project }: { project: Project }) {
                 <ExternalLink size={18} strokeWidth={1.75} />
               </a>
             )}
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`View ${project.title} source on GitHub`}
-              title="Source code"
-              className="rounded-md p-2 text-[var(--color-ink-500)] transition-colors duration-200 hover:text-[var(--color-primary-text)]"
-            >
-              <Github size={18} strokeWidth={1.75} />
-            </a>
+            {project.github ? (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`View ${project.title} source on GitHub`}
+                title="Source code"
+                className="rounded-md p-2 text-[var(--color-ink-500)] transition-colors duration-200 hover:text-[var(--color-primary-text)]"
+              >
+                <Github size={18} strokeWidth={1.75} />
+              </a>
+            ) : (
+              <span className="text-xs font-medium text-ink">Private source</span>
+            )}
           </div>
         </div>
       </div>

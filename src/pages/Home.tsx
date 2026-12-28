@@ -15,12 +15,13 @@ type LensFilter = typeof ALL | Lens;
 function SheetFrame({ project }: { project: Project }) {
   const [w, h] = imageSize(project.image);
   const logo = isLogoImage(project.image);
+  const external = project.website ?? project.github;
 
   return (
-    <a
-      href={project.website ?? project.github}
-      target="_blank"
-      rel="noreferrer"
+    <Link
+      to={external ?? `/projects?q=${encodeURIComponent(project.title)}`}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noreferrer' : undefined}
       className="group block max-w-full shrink-0 sm:w-[calc(8.5rem*var(--ratio))]"
       style={{ '--ratio': w / h } as React.CSSProperties}
     >
@@ -51,23 +52,10 @@ function SheetFrame({ project }: { project: Project }) {
       >
         {project.title}
       </p>
-    </a>
+    </Link>
   );
 }
 
-/**
- * The archive.
- *
- * This replaced a featured trio: one wide lead plus two cards, which showed
- * three of thirty-five projects and pushed the other thirty-two behind a link.
- * The landing page is the one place a visitor decides whether the work is
- * worth their time, so it shows all of it, small and in rows, and lets them
- * narrow it if they want to.
- *
- * The lens filters are the page's one live thing. They are plain buttons in a
- * roving row, not pills, so the row reads as an index rather than a control
- * bank, and the status line is announced rather than being only visual.
- */
 function ArchiveSheet() {
   const [lens, setLens] = useState<LensFilter>(ALL);
 
