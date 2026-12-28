@@ -19,70 +19,6 @@ const navLinks = [
   { name: 'Biography', path: '/biography' },
 ];
 
-/**
- * The YH monogram, drawn as vector so the two inks are real fills rather than
- * baked into a bitmap: a brushed-steel gradient for the letters, Doom cloak
- * green for the plate band and the rule under the letters, gunmetal for the
- * chamfered shield. Decorative next to the name, so it carries no title.
- */
-function Monogram() {
-  return (
-    <svg
-      viewBox="0 0 48 48"
-      className="h-9 w-9 shrink-0"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <defs>
-        {/* userSpaceOnUse on purpose: objectBoundingBox gradients are degenerate
-            on straight strokes (zero width or height), which made the two
-            uprights and the crossbar of the H paint nothing at all. */}
-        <linearGradient
-          id="yh-silver"
-          gradientUnits="userSpaceOnUse"
-          x1="12"
-          y1="15"
-          x2="38"
-          y2="32"
-        >
-          <stop offset="0%" stopColor="#f2f2ef" />
-          <stop offset="55%" stopColor="#a8a79f" />
-          <stop offset="100%" stopColor="#727670" />
-        </linearGradient>
-      </defs>
-
-      {/* Chamfered shield plate. */}
-      <path
-        d="M4 6h40l-3 30-17 8-17-8z"
-        fill="#132718"
-        stroke="#4b4a42"
-        strokeWidth="1.25"
-      />
-      {/* Doom cloak band across the top edge. */}
-      <path d="M4 6h40l-0.5 4.5H4.5z" fill="#264112" />
-
-      <g
-        fill="none"
-        stroke="url(#yh-silver)"
-        strokeWidth="2.6"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      >
-        {/* Y */}
-        <path d="M12.5 16.5l5.5 7v7.5" />
-        <path d="M23.5 16.5L18 23.5" />
-        {/* H */}
-        <path d="M27 16.5v14.5" />
-        <path d="M36 16.5v14.5" />
-        <path d="M27 23.5h9" />
-      </g>
-
-      {/* Cloak green rule under the letters. */}
-      <path d="M15 35.5h18" stroke="#264112" strokeWidth="2.4" />
-    </svg>
-  );
-}
-
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
@@ -105,20 +41,41 @@ export default function Navbar() {
 
   return (
     <nav
-      className="sticky top-0 w-full border-b border-[var(--color-gunmetal)]/80 bg-[var(--color-latveria)]/85 backdrop-blur-md"
+      className="sticky top-0 w-full bg-[var(--color-ink-50)] dark:bg-[var(--color-surface-dark)]"
       style={{ zIndex: 'var(--z-sticky)' }}
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between gap-6">
           {/* Lockup: the mark, then the name in live text.
-              The mark is decorative beside the name, so it carries no title and
-              the link's accessible name stays exactly "Yonathan Hary". */}
+              The mark is decorative beside the name, so it carries an empty alt
+              and the link's accessible name stays exactly "Yonathan Hary".
+              It is swapped rather than recoloured in dark mode, because the
+              navy stroke would sit at 1.2:1 on the dark ground; the dark asset
+              is the same mark with that stroke taken to the bone tone and the
+              cyan left alone, which measures 9.1:1.
+              The name is set in the text colour rather than the accent, so the
+              logo's own two inks are the only brand colours in the lockup and
+              the teal stays reserved for interactive state. */}
           <Link
             to="/"
-            className="-m-2 flex shrink-0 items-center gap-2.5 rounded-[4px] p-2"
+            className="-m-2 flex shrink-0 items-center gap-2.5 rounded-[0.625rem] p-2"
           >
-            <Monogram />
-            <span className="font-display text-[1.0625rem] font-semibold uppercase leading-none tracking-[-0.02em] text-[var(--color-silver-bright)]">
+            <picture>
+              <source
+                srcSet="/logo-mark-dark.png"
+                media="(prefers-color-scheme: dark)"
+              />
+              <img
+                src="/logo-mark.png"
+                alt=""
+                width={165}
+                height={128}
+                className="h-8 w-auto"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
+            <span className="text-[1rem] font-bold tracking-[-0.015em] text-[var(--color-text-light)] dark:text-[var(--color-text-dark)]">
               Yonathan Hary
             </span>
           </Link>
@@ -136,7 +93,7 @@ export default function Navbar() {
               </Link>
             ))}
 
-            <div className="ml-3 flex items-center gap-1 border-l border-[var(--color-gunmetal)] pl-3">
+            <div className="ml-3 flex items-center gap-1">
               {channels.map(({ href, label, Icon }) => (
                 <a
                   key={label}
@@ -145,7 +102,7 @@ export default function Navbar() {
                   rel="noreferrer"
                   aria-label={label}
                   title={label}
-                  className="rounded-[4px] p-2 text-[var(--color-steel)] transition-colors duration-200 hover:text-[var(--color-silver-bright)]"
+                  className="rounded-[0.625rem] p-2 text-[var(--color-ink-500)] transition-colors duration-200 hover:text-[var(--color-primary-text)]"
                 >
                   <Icon size={18} strokeWidth={1.75} />
                 </a>
@@ -162,7 +119,7 @@ export default function Navbar() {
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
               aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="-mr-2 rounded-[4px] p-2 text-[var(--color-silver)] transition-colors hover:text-[var(--color-silver-bright)]"
+              className="-mr-2 rounded-[0.625rem] p-2 text-[var(--color-ink-600)] transition-colors hover:text-[var(--color-primary-text)] dark:text-[var(--color-ink-300)]"
             >
               {isOpen ? <X size={22} strokeWidth={1.75} /> : <Menu size={22} strokeWidth={1.75} />}
             </button>
@@ -173,7 +130,7 @@ export default function Navbar() {
       {isOpen && (
         <div
           id="mobile-menu"
-          className="border-b border-[var(--color-gunmetal)] bg-[var(--color-latveria)] md:hidden"
+          className="bg-[var(--color-ink-50)] md:hidden dark:bg-[var(--color-surface-dark)]"
         >
           <div className="mx-auto w-full max-w-7xl px-4 pb-6 pt-2 sm:px-6">
             {navLinks.map((link) => (
@@ -183,17 +140,17 @@ export default function Navbar() {
                 onClick={() => setIsOpen(false)}
                 aria-current={location.pathname === link.path ? 'page' : undefined}
                 className={cn(
-                  'block border-l-2 py-3.5 pl-3 font-ui text-lg font-semibold uppercase tracking-[0.08em] transition-colors',
+                  'block py-3.5 text-lg font-medium transition-colors',
                   location.pathname === link.path
-                    ? 'border-[var(--color-doom)] text-[var(--color-silver-bright)]'
-                    : 'border-transparent text-[var(--color-steel)] hover:text-[var(--color-silver-bright)]'
+                    ? 'text-[var(--color-primary-text)]'
+                    : 'text-[var(--color-text-light)] dark:text-[var(--color-text-dark)]'
                 )}
               >
                 {link.name}
               </Link>
             ))}
 
-            <div className="mt-5 flex items-center gap-2 border-t border-[var(--color-gunmetal)] pt-4">
+            <div className="mt-5 flex items-center gap-2">
               {channels.map(({ href, label, Icon }) => (
                 <a
                   key={label}
@@ -201,7 +158,7 @@ export default function Navbar() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={label}
-                  className="rounded-[4px] p-2.5 text-[var(--color-steel)] transition-colors hover:text-[var(--color-silver-bright)]"
+                  className="rounded-[0.625rem] p-2.5 text-[var(--color-ink-500)] transition-colors hover:text-[var(--color-primary-text)]"
                 >
                   <Icon size={20} strokeWidth={1.75} />
                 </a>
