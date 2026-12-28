@@ -62,7 +62,7 @@ export default function Projects() {
         <h1 className="text-[2rem] font-bold leading-[1.06] tracking-[-0.03em] sm:text-[2.75rem]">
           All Projects
         </h1>
-        <p className="mt-5 text-[1.0625rem] leading-[1.65] text-[var(--color-ink-600)] dark:text-[var(--color-ink-300)]">
+        <p className="mt-5 text-[1.0625rem] leading-[1.65] text-[var(--color-ink-600)]">
           A comprehensive portfolio of my work spanning machine learning, deep learning, data
           analysis, and software engineering.{' '}
           <span className="font-mono text-[0.9375rem] text-[var(--color-primary-text)]">
@@ -94,14 +94,14 @@ export default function Projects() {
               value={query}
               onChange={(e) => setParam('q', e.target.value)}
               placeholder="Search by name, stack, or topic"
-              className="w-full rounded-[0.625rem] border border-[var(--color-ink-500)]/30 bg-white py-2.5 pl-10 pr-10 text-sm text-[var(--color-text-light)] transition-colors placeholder:text-[var(--color-ink-500)] hover:border-[var(--color-ink-500)]/55 focus:border-[var(--color-primary)] dark:bg-[var(--color-surface-dark)] dark:text-[var(--color-text-dark)]"
+              className="w-full rounded-md border border-[var(--color-ink-500)]/30 bg-moss py-2.5 pl-10 pr-10 text-sm text-[var(--color-text-light)] transition-colors placeholder:text-[var(--color-ink-500)] hover:border-[var(--color-ink-500)]/55 focus:border-[var(--color-primary)]"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setParam('q', null)}
                 aria-label="Clear search"
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-[0.625rem] p-2 text-[var(--color-ink-500)] transition-colors hover:text-[var(--color-primary-text)]"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-2 text-[var(--color-ink-500)] transition-colors hover:text-[var(--color-primary-text)]"
               >
                 <X size={15} strokeWidth={2} />
               </button>
@@ -180,7 +180,7 @@ export default function Projects() {
           <p className="mt-5 text-lg font-bold tracking-[-0.015em]">
             No projects match those filters
           </p>
-          <p className="mx-auto mt-2 max-w-[46ch] text-sm leading-[1.65] text-[var(--color-ink-600)] dark:text-[var(--color-ink-300)]">
+          <p className="mx-auto mt-2 max-w-[46ch] text-sm leading-[1.65] text-[var(--color-ink-600)]">
             Try a broader search term, or clear the filters to see all {projects.length} projects.
           </p>
           <button type="button" onClick={clearFilters} className="btn btn-primary mt-7">

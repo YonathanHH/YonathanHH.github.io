@@ -11,7 +11,7 @@ import { Project } from '../data/projects';
  */
 export default function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="reveal group flex h-full flex-col">
+    <article className="reveal group flex h-full min-w-0 flex-col">
       {/* No overlay, no badge. The frame is the card's only chrome, and the
           deployed state is stated in the metadata row as text rather than
           printed on top of the screenshot.
@@ -23,7 +23,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           nothing worth measuring and the tall screenshots keep their header
           instead of their middle. A 16:10 frame cut the repository name off
           every GitHub card. */}
-      <div className="r-frame relative aspect-[2/1] w-full overflow-hidden bg-[var(--color-ink-100)] dark:bg-[var(--color-ink-800)]">
+      <div className="r-frame relative aspect-[2/1] w-full overflow-hidden bg-[var(--color-ink-100)]">
         {project.website ? (
           <a
             href={project.website}
@@ -62,22 +62,22 @@ export default function ProjectCard({ project }: { project: Project }) {
         <div className="flex items-center justify-between gap-4">
           <p
             title={project.category.trim()}
-            className="truncate font-mono text-[0.6875rem] text-[var(--color-ink-500)]"
+            className="truncate font-mono text-[0.75rem] text-[var(--color-ink-500)]"
           >
             {project.category.trim()}
           </p>
           {project.website && (
-            <span className="shrink-0 font-mono text-[0.6875rem] font-medium text-[var(--color-primary-text)]">
+            <span className="shrink-0 font-mono text-[0.75rem] font-medium text-[var(--color-primary-text)]">
               Live
             </span>
           )}
         </div>
 
-        <h3 className="mt-2 text-[1.0625rem] font-bold leading-[1.3] tracking-[-0.012em] text-balance transition-colors duration-200 group-hover:text-[var(--color-primary-text)]">
+        <h3 className="mt-2 text-2xl font-bold leading-[1.3] tracking-[-0.012em] text-balance transition-colors duration-200 group-hover:text-[var(--color-primary-text)]">
           {project.title}
         </h3>
 
-        <p className="mt-2 line-clamp-3 flex-grow text-sm leading-[1.6] text-[var(--color-ink-600)] dark:text-[var(--color-ink-300)]">
+        <p className="mt-2 flex-grow text-sm leading-[1.6] text-[var(--color-ink-600)]">
           {project.description}
         </p>
 
@@ -98,7 +98,7 @@ export default function ProjectCard({ project }: { project: Project }) {
                 rel="noreferrer"
                 aria-label={`Open the live app for ${project.title}`}
                 title="Live app"
-                className="rounded-[0.625rem] p-2 text-[var(--color-ink-500)] transition-colors duration-200 hover:text-[var(--color-primary-text)]"
+                className="rounded-md p-2 text-[var(--color-ink-500)] transition-colors duration-200 hover:text-[var(--color-primary-text)]"
               >
                 <ExternalLink size={18} strokeWidth={1.75} />
               </a>
@@ -109,7 +109,7 @@ export default function ProjectCard({ project }: { project: Project }) {
               rel="noreferrer"
               aria-label={`View ${project.title} source on GitHub`}
               title="Source code"
-              className="rounded-[0.625rem] p-2 text-[var(--color-ink-500)] transition-colors duration-200 hover:text-[var(--color-primary-text)]"
+              className="rounded-md p-2 text-[var(--color-ink-500)] transition-colors duration-200 hover:text-[var(--color-primary-text)]"
             >
               <Github size={18} strokeWidth={1.75} />
             </a>

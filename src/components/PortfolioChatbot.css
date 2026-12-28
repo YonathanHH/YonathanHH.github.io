@@ -1,12 +1,3 @@
-/* ============================================================================
-   Portfolio assistant
-
-   Rewritten against the site's token set. The behaviour, the markup and every
-   accessible name are unchanged; what changed is that the widget now reads
-   from the same palette, radii and easing curve as the rest of the page
-   instead of carrying its own hand-mixed teal alphas and two cool grays.
-   ========================================================================= */
-
 .portfolio-chatbot {
   position: fixed;
   right: 1rem;
@@ -20,12 +11,12 @@
 .portfolio-chatbot__toggle {
   display: inline-flex;
   align-items: center;
-  gap: 0.625rem;
+  gap: 0.375rem;
   min-height: 2.75rem;
-  border: 0;
-  border-radius: 9999px;
+  border: 1px solid var(--color-sage);
+  border-radius: 0.5rem;
   background: var(--color-primary);
-  color: #ffffff;
+  color: var(--color-parchment);
   padding: 0.75rem 1.1rem;
   font-weight: 500;
   cursor: pointer;
@@ -57,9 +48,9 @@
   flex-direction: column;
   width: min(24rem, calc(100vw - 1.5rem));
   max-height: min(38rem, calc(100dvh - 6rem));
-  border-radius: 0.875rem;
+  border-radius: 0.5rem;
   border: 1px solid color-mix(in srgb, var(--color-ink-500) 20%, transparent);
-  background: #ffffff;
+  background: var(--color-parchment);
   color: var(--color-text-light);
   box-shadow: 0 1px 2px rgb(40 37 29 / 0.06), 0 28px 70px -22px rgb(40 37 29 / 0.42);
   overflow: hidden;
@@ -77,15 +68,6 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .portfolio-chatbot__panel {
-    background: var(--color-surface-dark);
-    color: var(--color-text-dark);
-    border-color: color-mix(in srgb, var(--color-ink-300) 18%, transparent);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 28px 70px -22px rgb(0 0 0 / 0.7);
-  }
-}
-
 .portfolio-chatbot__header {
   display: flex;
   align-items: flex-start;
@@ -94,15 +76,11 @@
   padding: 1rem 1rem 0.875rem;
   border-bottom: 1px solid color-mix(in srgb, var(--color-ink-500) 18%, transparent);
 }
-@media (prefers-color-scheme: dark) {
-  .portfolio-chatbot__header {
-    border-bottom-color: color-mix(in srgb, var(--color-ink-300) 16%, transparent);
-  }
-}
 
 .portfolio-chatbot__title {
+  font-family: var(--font-display);
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.015em;
 }
@@ -113,11 +91,6 @@
   line-height: 1.5;
   color: var(--color-ink-500);
 }
-@media (prefers-color-scheme: dark) {
-  .portfolio-chatbot__subtitle {
-    color: var(--color-ink-300);
-  }
-}
 
 .portfolio-chatbot__icon-button {
   display: inline-flex;
@@ -127,7 +100,7 @@
   height: 2.25rem;
   flex-shrink: 0;
   border: 0;
-  border-radius: 9999px;
+  border-radius: 0.5rem;
   background: transparent;
   color: var(--color-ink-500);
   cursor: pointer;
@@ -156,7 +129,7 @@
 .portfolio-chatbot__message {
   max-width: 88%;
   padding: 0.75rem 0.9375rem;
-  border-radius: 0.875rem;
+  border-radius: 0.5rem;
   font-size: 0.875rem;
   line-height: 1.6;
 }
@@ -165,16 +138,11 @@
   align-self: flex-start;
   background: color-mix(in srgb, var(--color-ink-500) 10%, transparent);
 }
-@media (prefers-color-scheme: dark) {
-  .portfolio-chatbot__message--bot {
-    background: color-mix(in srgb, var(--color-ink-300) 12%, transparent);
-  }
-}
 
 .portfolio-chatbot__message--user {
   align-self: flex-end;
-  background: var(--color-primary);
-  color: #ffffff;
+  background: var(--color-surface-dark);
+  color: var(--color-parchment);
 }
 
 .portfolio-chatbot__link {
@@ -212,18 +180,12 @@
   border: 1px solid color-mix(in srgb, var(--color-ink-500) 26%, transparent);
   background: transparent;
   color: var(--color-ink-600);
-  border-radius: 9999px;
+  border-radius: 0.5rem;
   padding: 0.4rem 0.7rem;
   font-size: 0.75rem;
   cursor: pointer;
   transition: background-color 180ms var(--ease-out-expo),
     border-color 180ms var(--ease-out-expo), color 180ms var(--ease-out-expo);
-}
-@media (prefers-color-scheme: dark) {
-  .portfolio-chatbot__chip {
-    border-color: color-mix(in srgb, var(--color-ink-300) 24%, transparent);
-    color: var(--color-ink-300);
-  }
 }
 
 .portfolio-chatbot__chip:hover:not(:disabled) {
@@ -245,24 +207,18 @@
   padding: 0.875rem 1rem 1rem;
   border-top: 1px solid color-mix(in srgb, var(--color-ink-500) 18%, transparent);
 }
-@media (prefers-color-scheme: dark) {
-  .portfolio-chatbot__form {
-    border-top-color: color-mix(in srgb, var(--color-ink-300) 16%, transparent);
-  }
-}
 
 .portfolio-chatbot__input {
   flex: 1;
   min-width: 0;
   min-height: 2.75rem;
-  border-radius: 0.625rem;
+  border-radius: 0.375rem;
   border: 1px solid color-mix(in srgb, var(--color-ink-500) 30%, transparent);
   background: transparent;
   color: inherit;
   font: inherit;
-  font-size: 0.875rem;
+  font-size: 1rem;
   padding: 0.7rem 0.875rem;
-  outline: none;
   transition: border-color 180ms var(--ease-out-expo);
 }
 
@@ -275,7 +231,7 @@
 }
 
 .portfolio-chatbot__input:focus-visible {
-  border-color: var(--color-primary);
+  border-color: var(--color-forest);
 }
 
 .portfolio-chatbot__input:disabled {
@@ -290,9 +246,9 @@
   height: 2.75rem;
   flex-shrink: 0;
   border: 0;
-  border-radius: 0.625rem;
+  border-radius: 0.375rem;
   background: var(--color-primary);
-  color: #ffffff;
+  color: var(--color-parchment);
   cursor: pointer;
   transition: background-color 180ms var(--ease-out-expo),
     transform 180ms var(--ease-out-expo), opacity 180ms var(--ease-out-expo);
@@ -324,7 +280,7 @@
 .portfolio-chatbot__typing span {
   width: 0.4rem;
   height: 0.4rem;
-  border-radius: 9999px;
+  border-radius: 0.5rem;
   background: var(--color-primary-text);
   opacity: 0.45;
   animation: portfolio-chatbot-bounce 1.25s infinite ease-in-out;

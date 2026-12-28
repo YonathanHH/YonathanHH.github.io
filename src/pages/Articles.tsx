@@ -8,7 +8,7 @@ export default function Articles() {
         <h1 className="text-[2rem] font-bold leading-[1.06] tracking-[-0.03em] sm:text-[2.75rem]">
           Articles &amp; Insights
         </h1>
-        <p className="mt-5 text-[1.0625rem] leading-[1.65] text-[var(--color-ink-600)] dark:text-[var(--color-ink-300)]">
+        <p className="mt-5 text-[1.0625rem] leading-[1.65] text-[var(--color-ink-600)]">
           Thoughts, tutorials, and insights on data science, machine learning, and sustainable
           energy.
         </p>

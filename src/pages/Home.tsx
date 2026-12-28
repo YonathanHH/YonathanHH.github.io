@@ -11,18 +11,7 @@ import { cn } from '../lib/cn';
 const ALL = 'All';
 type LensFilter = typeof ALL | Lens;
 
-/**
- * One frame on the archive sheet.
- *
- * The frame takes the image's own aspect ratio rather than cropping it into a
- * house shape. The 27 local screenshots run from 0.97:1 to 3.27:1 and the nine
- * GitHub cards are 2:1, so a single crop either cuts the header off tall
- * captures or throws away most of a wide dashboard. On a contact sheet each
- * frame keeps its own proportions and the ragged edge is the point.
- *
- * Width is derived from the row height in CSS (see --frame-h below) instead of
- * being fixed per frame, so the wall stays proportional on a phone.
- */
+/** Use natural screenshot proportions on wide screens and full-width previews on phones. */
 function SheetFrame({ project }: { project: Project }) {
   const [w, h] = imageSize(project.image);
   const logo = isLogoImage(project.image);
@@ -32,13 +21,13 @@ function SheetFrame({ project }: { project: Project }) {
       href={project.website ?? project.github}
       target="_blank"
       rel="noreferrer"
-      className="group block shrink-0"
-      style={{ width: `max(calc(var(--frame-h) * ${(w / h).toFixed(4)}), var(--frame-min))` }}
+      className="group block max-w-full shrink-0 sm:w-[calc(8.5rem*var(--ratio))]"
+      style={{ '--ratio': w / h } as React.CSSProperties}
     >
       <div
         className={cn(
-          'h-[var(--frame-h)] overflow-hidden',
-          logo ? 'bg-white' : 'bg-[var(--color-ink-100)] dark:bg-[var(--color-ink-800)]'
+          'r-interactive aspect-[2/1] overflow-hidden sm:aspect-auto sm:h-[8.5rem]',
+          logo ? 'bg-white' : 'bg-[var(--color-ink-100)]'
         )}
       >
         <img
@@ -58,7 +47,7 @@ function SheetFrame({ project }: { project: Project }) {
 
       <p
         title={project.title}
-        className="mt-2 line-clamp-2 text-[0.8125rem] leading-[1.4] text-[var(--color-ink-600)] transition-colors duration-200 group-hover:text-[var(--color-primary-text)] dark:text-[var(--color-ink-300)]"
+        className="mt-2 line-clamp-2 text-[0.8125rem] leading-[1.4] text-[var(--color-ink-600)] transition-colors duration-200 group-hover:text-[var(--color-primary-text)]"
       >
         {project.title}
       </p>
@@ -105,7 +94,7 @@ function ArchiveSheet() {
       className="pb-16 pt-9 sm:pt-12 md:pb-24"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 id="work-heading" className="sr-only">
+        <h2 id="work-heading" className="mb-5 text-4xl font-semibold sm:text-5xl">
           Projects
         </h2>
 
@@ -113,9 +102,9 @@ function ArchiveSheet() {
           <p
             role="status"
             aria-live="polite"
-            className="text-[1rem] text-[var(--color-ink-600)] dark:text-[var(--color-ink-300)]"
+            className="text-[1rem] text-[var(--color-ink-600)]"
           >
-            <span className="font-bold tabular-nums text-[var(--color-text-light)] dark:text-[var(--color-text-dark)]">
+            <span className="font-bold tabular-nums text-[var(--color-text-light)]">
               {visible.length}
             </span>
             {lens === ALL
@@ -140,8 +129,8 @@ function ArchiveSheet() {
                   className={cn(
                     'relative pb-1 text-[0.875rem] font-medium transition-colors duration-200',
                     active
-                      ? 'text-[var(--color-text-light)] dark:text-[var(--color-text-dark)]'
-                      : 'text-[var(--color-ink-500)] hover:text-[var(--color-text-light)] dark:hover:text-[var(--color-text-dark)]'
+                      ? 'text-[var(--color-text-light)]'
+                      : 'text-[var(--color-ink-500)] hover:text-[var(--color-text-light)]'
                   )}
                 >
                   {name}
@@ -158,7 +147,7 @@ function ArchiveSheet() {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'absolute inset-x-0 -bottom-px h-0.5 origin-left bg-[var(--color-primary)] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]',
+                      'absolute inset-x-0 -bottom-px h-0.5 origin-left bg-[var(--color-primary-text)] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]',
                       active ? 'scale-x-100' : 'scale-x-0'
                     )}
                   />
@@ -168,7 +157,7 @@ function ArchiveSheet() {
           </div>
         </div>
 
-        <div className="mt-7 flex flex-wrap items-start gap-x-2 gap-y-7 [--frame-h:5.5rem] [--frame-min:7rem] sm:[--frame-h:8.5rem] sm:[--frame-min:0px]">
+        <div className="mt-7 grid grid-cols-1 items-start gap-x-2 gap-y-7 sm:flex sm:flex-wrap">
           {visible.map((project) => (
             <SheetFrame key={project.id} project={project} />
           ))}
@@ -190,69 +179,37 @@ export default function Home() {
 
   return (
     <div className="flex flex-col">
-      {/* ==================================================================
-          Hero. The name is the display element and the sentence under it is
-          the claim, so there is no kicker repeating the name that the navbar
-          already shows. One action, because the work is the next thing on the
-          page and a second button would only compete with it.
-
-          The scrim is lighter than it was: the photograph is the only place on
-          the site where the subject's own palette shows up, and the old
-          gradient greyed the ochre out of it. Contrast was re-measured after
-          the change rather than assumed.
-          ================================================================== */}      <section className="relative isolate flex min-h-[calc(100dvh-4rem)] items-end overflow-hidden pb-14 pt-24 md:items-center md:pb-24">
-        <picture>
-          <source
-            media="(min-width: 1024px)"
-            type="image/webp"
-            srcSet="/hero-bg-828.webp 828w, /hero-bg-1280.webp 1280w, /hero-bg-1920.webp 1920w, /hero-bg-2560.webp 2560w"
-            sizes="100vw"
-          />
-          <source
-            type="image/webp"
-            srcSet="/hero-bg-portrait-640.webp 640w, /hero-bg-portrait-900.webp 900w, /hero-bg-portrait-1200.webp 1200w"
-            sizes="100vw"
-          />
-          <img
-            src="/hero-bg-1920.jpg"
-            alt=""
-            fetchPriority="high"
-            decoding="async"
-            className="absolute inset-0 h-full w-full -scale-x-100 object-cover object-[50%_38%] md:object-center"
-          />
-        </picture>
-
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,14,15,0.9)_0%,rgba(10,14,15,0.8)_45%,rgba(10,14,15,0.55)_75%,rgba(10,14,15,0.28)_100%)] md:hidden"
+      <section className="masthead" aria-labelledby="intro">
+        <img
+          className="field-portrait"
+          src="/hero-bg-portrait-900.jpg"
+          srcSet="/hero-bg-portrait-640.webp 640w, /hero-bg-portrait-900.webp 900w, /hero-bg-portrait-1200.webp 1200w"
+          sizes="(min-width: 768px) 55vw, 100vw"
+          width={640}
+          height={768}
+          fetchPriority="high"
+          alt="Yonathan Hary Hutagalung at a geothermal field in Iceland"
         />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 hidden bg-[linear-gradient(100deg,rgba(10,13,14,0.62)_0%,rgba(10,13,14,0.56)_38%,rgba(10,13,14,0.3)_62%,rgba(10,13,14,0.04)_88%,rgba(10,13,14,0)_100%),linear-gradient(to_top,rgba(10,13,14,0.35)_0%,rgba(10,13,14,0)_38%)] md:block"
-        />
-
-        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="arrive arrive-1 max-w-[13ch] text-[clamp(2.75rem,8vw,8.5rem)] font-bold leading-[0.9] tracking-[-0.045em] text-white text-balance">
-            Yonathan Hary Hutagalung
-          </h1>
-
-          <p className="arrive arrive-2 mt-6 max-w-[26ch] text-[1.5rem] font-medium leading-[1.25] tracking-[-0.02em] text-white text-balance">
-            Bridging Geoscience and Machine Learning
-          </p>
-
-          <p className="arrive arrive-3 mt-4 max-w-[46ch] text-[1rem] font-light leading-[1.6] text-white/85">
-            Data Scientist and Geothermal Energy Researcher, delivering end-to-end projects from
-            EDA through model deployment.
-          </p>
-
-          <div className="arrive arrive-4 mt-8">
-            <Link
-              to="/projects"
-              className="btn bg-white px-6 py-3 text-[1rem] text-[var(--color-text-light)] hover:bg-[var(--color-ink-50)]"
-            >
-              View projects
-              <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
-            </Link>
+        <div className="relative mx-auto max-w-7xl px-5 pb-12 sm:px-6 md:py-20 lg:px-8 lg:py-24">
+          <div className="md:w-[57%]">
+            <p className="arrive arrive-1 text-xs font-semibold uppercase leading-6 tracking-[0.15em] text-moss">
+              Data Scientist <span aria-hidden="true" className="hidden text-gold lg:inline">&middot;</span>{' '}
+              <span className="block lg:inline">Geothermal Energy Researcher</span>
+            </p>
+            <h1 id="intro" className="arrive arrive-2 mt-6 font-medium leading-[0.96] tracking-[-0.045em]">
+              Curiosity across<br />boundaries.
+            </h1>
+            <p className="arrive arrive-3 mt-7 max-w-[51ch] text-base leading-[1.75] text-moss lg:text-lg">
+              I am {profile.name}. I explore machine learning, energy analytics, and the connections
+              between technology, economics, and human progress.
+            </p>
+            <div className="arrive arrive-4 mt-7 flex items-center gap-6 sm:gap-9">
+              <Link to="/projects" className="btn btn-on-brand px-5 py-3 text-base sm:px-6">
+                Explore my work
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+              <img src="/signature-gold.svg" width={100} height={68} alt="" className="min-w-0 bg-transparent" />
+            </div>
           </div>
         </div>
       </section>
@@ -276,14 +233,14 @@ export default function Home() {
                 About
               </h2>
 
-              <p className="mt-6 max-w-[62ch] text-[1rem] leading-[1.7] text-[var(--color-ink-600)] dark:text-[var(--color-ink-300)]">
+              <p className="mt-6 max-w-[62ch] text-[1rem] leading-[1.7] text-[var(--color-ink-600)]">
                 I am a geothermal energy researcher and data scientist with an MSc in Sustainable
                 Energy from Reykjavik University and a BSc in Geology. My work sits where
                 geothermal systems, reservoir modelling, geological interpretation, and
                 data-driven analysis meet.
               </p>
 
-              <p className="mt-5 max-w-[62ch] text-[1rem] leading-[1.7] text-[var(--color-ink-600)] dark:text-[var(--color-ink-300)]">
+              <p className="mt-5 max-w-[62ch] text-[1rem] leading-[1.7] text-[var(--color-ink-600)]">
                 I have worked across geothermal research and applied data projects, building
                 practical tools and models that turn complex technical data into useful insights,
                 from numerical reservoir modelling in TOUGH2 to machine learning systems that run
@@ -337,7 +294,7 @@ export default function Home() {
             {skillGroups.map(([group, items]) => (
               <div key={group} className="reveal">
                 <dt className="text-[1.25rem] font-medium tracking-[-0.012em]">{group}</dt>
-                <dd className="mt-2 text-[1rem] leading-[1.65] text-[var(--color-ink-600)] dark:text-[var(--color-ink-300)]">
+                <dd className="mt-2 text-[1rem] leading-[1.65] text-[var(--color-ink-600)]">
                   {items.join(', ')}
                 </dd>
               </div>

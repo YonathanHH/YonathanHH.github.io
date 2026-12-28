@@ -10,8 +10,9 @@ const channels = [
 
 export default function Footer() {
   return (
-    <footer className="mt-auto bg-[var(--color-ink-50)] py-8 dark:bg-[var(--color-surface-dark)]">
+    <footer className="brand-footer mt-auto pb-20 pt-8">
       <div className="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
+        <img src="/signature-gold.svg" width={104} height={71} alt="" />
         <p className="text-[0.8125rem] text-[var(--color-ink-500)]">
           © {new Date().getFullYear()} Yonathan Hary Hutagalung. All rights reserved.
         </p>
@@ -22,7 +23,7 @@ export default function Footer() {
               href={href}
               {...(label === 'Email' ? {} : { target: '_blank', rel: 'noreferrer' })}
               title={label}
-              className="rounded-[0.625rem] p-2 text-[var(--color-ink-500)] transition-colors duration-200 hover:text-[var(--color-primary-text)]"
+              className="rounded-md p-2 text-[var(--color-ink-500)] transition-colors duration-200 hover:text-[var(--color-primary-text)]"
             >
               <span className="sr-only">{label}</span>
               <Icon size={18} strokeWidth={1.75} />

@@ -26,13 +26,13 @@ function RouteFallback() {
       aria-label="Loading page"
       className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
     >
-      <div className="h-9 w-2/3 max-w-sm rounded-[0.625rem] bg-[var(--color-ink-500)]/12" />
+      <div className="h-9 w-2/3 max-w-sm rounded-md bg-[var(--color-ink-500)]/12" />
       <div className="mt-6 h-4 w-full max-w-xl rounded-full bg-[var(--color-ink-500)]/12" />
       <div className="mt-3 h-4 w-4/5 max-w-lg rounded-full bg-[var(--color-ink-500)]/12" />
       <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
         {Array.from({ length: 6 }).map((_, i) => (
           <div key={i} className="flex flex-col gap-4">
-            <div className="aspect-[2/1] rounded-[0.875rem] bg-[var(--color-ink-500)]/12" />
+            <div className="aspect-[2/1] rounded-lg bg-[var(--color-ink-500)]/12" />
             <div className="h-3 w-1/3 rounded-full bg-[var(--color-ink-500)]/12" />
             <div className="h-5 w-4/5 rounded-full bg-[var(--color-ink-500)]/12" />
           </div>
@@ -55,7 +55,7 @@ function SkipToContent() {
         e.preventDefault();
         document.getElementById('main-content')?.focus();
       }}
-      className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:rounded-[0.625rem] focus:bg-[var(--color-primary)] focus:px-4 focus:py-2 focus:font-medium focus:text-white focus:shadow-lg"
+      className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:rounded-md focus:bg-[var(--color-primary)] focus:px-4 focus:py-2 focus:font-medium focus:text-parchment focus:shadow-lg"
       style={{ zIndex: 'var(--z-overlay)' }}
     >
       Skip to main content

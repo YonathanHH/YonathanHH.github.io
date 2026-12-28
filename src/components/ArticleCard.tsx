@@ -23,11 +23,11 @@ export default function ArticleCard({ article }: { article: Article }) {
             <span>{article.readTime}</span>
           </p>
 
-          <h2 className="mt-3 text-[1.375rem] font-bold leading-[1.25] tracking-[-0.018em] text-balance transition-colors duration-200 group-hover:text-[var(--color-primary-text)] sm:text-[1.625rem]">
+          <h2 className="mt-3 text-[1.625rem] font-bold leading-[1.25] tracking-[-0.018em] text-balance transition-colors duration-200 group-hover:text-[var(--color-primary-text)] sm:text-3xl">
             {article.title}
           </h2>
 
-          <p className="mt-3 max-w-[62ch] text-[0.9375rem] leading-[1.65] text-[var(--color-ink-600)] dark:text-[var(--color-ink-300)]">
+          <p className="mt-3 max-w-[62ch] text-[0.9375rem] leading-[1.65] text-[var(--color-ink-600)]">
             {article.summary}
           </p>
 
@@ -42,7 +42,7 @@ export default function ArticleCard({ article }: { article: Article }) {
           </span>
         </div>
 
-        <div className="r-frame order-1 aspect-[2/1] w-full overflow-hidden bg-[var(--color-ink-100)] md:order-2 dark:bg-[var(--color-ink-800)]">
+        <div className="r-frame order-1 aspect-[2/1] w-full overflow-hidden bg-[var(--color-ink-100)] md:order-2">
           <img
             src={article.image}
             alt=""
@@ -50,7 +50,7 @@ export default function ArticleCard({ article }: { article: Article }) {
             height={320}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            className="h-full w-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             referrerPolicy="no-referrer"
           />
         </div>

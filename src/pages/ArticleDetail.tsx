@@ -32,7 +32,7 @@ export default function ArticleDetail() {
         </h1>
       </header>
 
-      <div className="r-frame mt-9 aspect-[2/1] w-full overflow-hidden bg-[var(--color-ink-100)] dark:bg-[var(--color-ink-800)]">
+      <div className="r-frame mt-9 aspect-[2/1] w-full overflow-hidden bg-[var(--color-ink-100)]">
         <img
           src={article.image}
           alt=""

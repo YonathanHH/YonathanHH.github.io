@@ -17,6 +17,15 @@ export default function Biography() {
         <h1 className="text-[2rem] font-bold leading-[1.06] tracking-[-0.03em] sm:text-[2.75rem]">
           Biography
         </h1>
+        <img
+          className="r-frame mt-8 w-full"
+          src="/hero-bg-1920.jpg"
+          srcSet="/hero-bg-828.webp 828w, /hero-bg-1280.webp 1280w, /hero-bg-1920.webp 1920w"
+          sizes="(min-width: 768px) 704px, 95vw"
+          width={828}
+          height={552}
+          alt="Yonathan Hary Hutagalung at a geothermal field in Iceland"
+        />
       </header>
 
       <div className="mt-10 sm:mt-12">
@@ -28,7 +37,7 @@ export default function Biography() {
         {rest.map((paragraph) => (
           <p
             key={paragraph}
-            className="mt-6 text-[1.0625rem] leading-[1.75] text-[var(--color-ink-600)] dark:text-[var(--color-ink-300)]"
+            className="mt-6 text-[1.0625rem] leading-[1.75] text-[var(--color-ink-600)]"
           >
             {paragraph}
           </p>
@@ -38,7 +47,7 @@ export default function Biography() {
           <h2 className="text-[1.375rem] font-bold tracking-[-0.02em] text-[var(--color-primary-text)] sm:text-[1.5rem]">
             {biography.profileSummaryHeading}
           </h2>
-          <p className="mt-4 text-[1.0625rem] leading-[1.75] text-[var(--color-ink-600)] dark:text-[var(--color-ink-300)]">
+          <p className="mt-4 text-[1.0625rem] leading-[1.75] text-[var(--color-ink-600)]">
             {biography.profileSummary}
           </p>
         </section>
