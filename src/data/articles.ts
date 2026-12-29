@@ -74,27 +74,31 @@ Sustainability-Linked Loans are not a silver bullet for industrial decarbonizati
   },
   {
     id: "art-003",
-    title: "Investigation of modeling permeable aquifers at the contact zones of basaltic lava flows",
-    summary: "Masters thesis on how the undulating structure of basaltic lava flows in Reykjanes Peninsula reacted to isothermal injection",
+    title: "WaveThesis · How does the shape of an aquifer affect injection pressure?",
+    summary: "Explore six 3D models of the permeable contact between basalt flows on Iceland’s Reykjanes Peninsula.",
     date: "June 22, 2024",
-    readTime: "5 min read",
-    image: "/image/islands.png",
+    readTime: "2 min read",
+    image: "/image/wavethesis.png",
     content: `
-# Introduction
+# From outcrop to model
 
-My thesis investigates how permeable aquifers that sit at the contact between basaltic lava flows behave when used for fluid injection or production. These contact zones are often the most permeable intervals in wells and are typically not flat but have a hummocky, undulating geometry, which is suspected to influence pressure response and flow paths in geothermal reservoirs. To explore this, I focused on synthetic representations of basalt-hosted aquifers inspired by field conditions in Iceland
+At Helguvík, I saw a layer of broken rock draped over an uneven lava surface. Water can move along contacts like this between successive basalt flows. I wanted to find out how much the shape of that pathway changes the pressure needed to inject water into a geothermal reservoir.
 
-# Methodology
-I started by reviewing basaltic outcrops and geothermal context on the Reykjanes Peninsula in southwest Iceland and designed numerical experiments around those geological insights. The workflow used the AUTOUGH2 reservoir simulator together with PyTOUGH and TIM to build a sequence of models: a 1D radial model, a 2D rectangular model, and several 3D models that include both porous-media and MINC (dual-porosity) representations. Each model simulates injection from a central well into a permeable layer bounded by less permeable rock, and the results are checked using pressure transient analysis and comparison against Theis analytical solutions to ensure the models behave realistically.
+Winter weather prevented a drone survey, so I built six idealized contacts in TIM. I varied the amplitude between 0.5 and 1 metre and the number of waves from one to three. Each test injected water at 10 °C through a central well at 0.5 kg/s for about 116 days.
 
-# Results
-The 2D rectangular model successfully reproduces the pressure behavior of the radial model, which gives confidence that the workflow and assumptions are reasonable before moving to 3D. In 3D, I represented the permeable aquifer as a grid of “mountains and valleys,” systematically varying the amplitude and wavelength of the undulating contact zone between basalt flows. These experiments show that aquifer geometry does affect injection behavior: cases with higher amplitude and shorter wavelength generally lead to lower injection pressures, although this is partly linked to a larger overall volume of permeable rock in those configurations. The models also reveal that geometry controls the direction and distribution of mass flow away from the well, which could matter for how pressure and temperature fronts propagate in real reservoirs.
+# Checking the simulation
 
-# Summary
-Overall, this work develops a practical modelling workflow and set of scripts that make it easier to construct, run, and visualize complex AUTOUGH2 models for basalt-hosted aquifers. The initial suite of radial, 2D, and 3D simulations demonstrates that the geometry of permeable layers at lava-flow contacts is not just a geometric detail but can measurably influence injection pressure and flow patterns. While the models are still simplified, they provide a structured starting point for more realistic studies of common permeable zones in basaltic geothermal systems.
+I built a radial model with PyTOUGH and compared its pressure response with the Theis analytical solution. A flat 2D grid gave a similar result. Moving to 3D allowed some water to flow into the less permeable rock above and below the contact. I also used the MINC method in AUTOUGH2 to examine how water moved between fractures and the rock matrix.
 
-# Future potential work
-Future work can build on this by running a dedicated field campaign to map fresh basaltic surfaces using drones and then using those high-resolution surfaces directly in the numerical models, for example through Leapfrog Geothermal and TIM. The numerical models themselves could be refined with a finer and better-balanced grid, particularly in the vertical direction, to reduce boundary effects and better capture subtle geometric features of the aquifer. There is also an opportunity to extend the framework beyond pure water injection, for instance by introducing salt-water and geochemical interactions so it can be applied to problems like carbon capture and storage in basalt-hosted reservoirs
+# What the pressure curves show
+
+In the explorer, select **Case 02** and choose **Same amplitude**. At 1 metre amplitude, the pressure rise at the end of the test was about **49 bar with one wave** and **40 bar with three waves**. Move the time slider back to see how the curves cross early in the test.
+
+These values are estimates from Figures 4.4.4 and 4.4.5. The 3D surfaces are illustrative reconstructions with exaggerated heights. The original simulation grid also changed the volume of permeable rock as the shape changed, so I cannot attribute the full difference to geometry alone.
+
+# The next experiment
+
+I would hold permeable volume constant across all six cases, repeat the tests with finer grids and compare the idealized surfaces with drone surveys of fresh lava flows.
 
 `
   }

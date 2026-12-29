@@ -11,6 +11,18 @@ export interface Project {
   image: string;
 }
 
+export const waveThesis = {
+  id: "PROJ-011",
+  title: "WaveThesis · 3D Aquifer Explorer",
+  category: "Research · MSc Thesis",
+  stack: ["AUTOUGH2", "Python", "Next.js", "Three.js"],
+  github: "https://github.com/YonathanHH/WaveThesis",
+  website: "https://wavethesis-explorer.vercel.app",
+  featured: true,
+  description: "Explore six basalt aquifers in 3D and compare how wave height and spacing affected geothermal injection pressure in my reservoir models.",
+  image: "/image/wavethesis.png",
+};
+
 export const projects: Project[] = [
   {
     id: "PROJ-036",
@@ -180,15 +192,7 @@ export const projects: Project[] = [
     description: "Develop a rigorous statistical model to quantify e-waste generation from Indonesia's data center sector, segmented by operator tier.",
     image: "/image/ewaste.png",
   },
-  {
-    id: "PROJ-011",
-    title: "WaveThesis: Permeable Aquifers",
-    category: "Research · MSc Thesis",
-    stack: ["Python", "AUTOUGH2", "Leapfrog Geo"],
-    github: "https://github.com/YonathanHH/WaveThesis",
-    description: "Investigate the permeability structure and fluid flow behavior of permeable aquifers located at basaltic lava flow contact zones.",
-    image: "/image/wave.png",
-  },
+  waveThesis,
   {
     id: "PROJ-012",
     title: "Toyota Kijang Innova Market Transition Analysis (2017-2026)",

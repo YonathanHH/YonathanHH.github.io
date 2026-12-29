@@ -1,3 +1,4 @@
+import WaveThesis from '../components/WaveThesis';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { articles } from '../data/articles';
 import { ArrowLeft } from 'lucide-react';
@@ -32,18 +33,20 @@ export default function ArticleDetail() {
         </h1>
       </header>
 
-      <div className="r-frame mt-9 aspect-[2/1] w-full overflow-hidden bg-[var(--color-ink-100)]">
-        <img
-          src={article.image}
-          alt=""
-          width={1280}
-          height={640}
-          fetchPriority="high"
-          decoding="async"
-          className="h-full w-full object-cover"
-          referrerPolicy="no-referrer"
-        />
-      </div>
+      {article.id === 'art-003' ? <WaveThesis article /> : (
+        <div className="r-frame mt-9 aspect-[2/1] w-full overflow-hidden bg-[var(--color-ink-100)]">
+          <img
+            src={article.image}
+            alt=""
+            width={1280}
+            height={640}
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover"
+            referrerPolicy="no-referrer"
+          />
+        </div>
+      )}
 
       {/* `.article-body` rather than the typography plugin: the plugin ships two
           palettes and a `prose-invert` switch, and this site has one palette

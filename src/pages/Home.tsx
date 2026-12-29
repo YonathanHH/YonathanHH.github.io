@@ -1,3 +1,4 @@
+import WaveThesis from '../components/WaveThesis';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
@@ -202,6 +203,7 @@ export default function Home() {
         </div>
       </section>
 
+      <WaveThesis />
       <ArchiveSheet />
 
       {/* ==================================================================
