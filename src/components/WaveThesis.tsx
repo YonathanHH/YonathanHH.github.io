@@ -20,7 +20,7 @@ export default function WaveThesis({ article = false }: { article?: boolean }) {
       <div className={article ? 'space-y-6' : 'grid items-center gap-7 lg:grid-cols-2 lg:gap-14'}>
         <button type="button" aria-haspopup="dialog" aria-label="Launch WaveThesis preview"
           onClick={launch} className="r-frame block w-full cursor-pointer overflow-hidden shadow-lift">
-          <img src={waveThesis.image} width={1197} height={737} loading={article ? 'eager' : 'lazy'}
+          <img src={waveThesis.image} width={849} height={551} loading={article ? 'eager' : 'lazy'}
             alt="A central injection well above a two-wave aquifer in the 3D viewer"
             className="block w-full transition-transform duration-500 hover:scale-[1.02] motion-reduce:transition-none" />
         </button>
@@ -34,7 +34,7 @@ export default function WaveThesis({ article = false }: { article?: boolean }) {
             </p>
           </>}
           <p className="mt-3 max-w-[54ch] leading-relaxed text-ink">
-            Rotate the reconstructed surfaces, cut through the well and compare pressure curves traced from my thesis figures.
+            Press Play to watch an illustrative pressure map evolve. Tap the surface to inspect a point or compare the six well curves traced from my thesis.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
             <button type="button" onClick={launch} aria-haspopup="dialog" className="btn btn-primary cursor-pointer px-5 py-3">

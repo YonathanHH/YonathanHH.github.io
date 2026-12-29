@@ -46,7 +46,7 @@ const LOCAL: Record<string, readonly [number, number]> = {
   '/image/pytough.png': [1415, 936],
   '/image/rumah123.png': [909, 476],
   '/image/uk_cars.jpg': [5120, 2880],
-  '/image/wavethesis.png': [1197, 737],
+  '/image/wavethesis.png': [849, 551],
 };
 
 const GITHUB_OG: readonly [number, number] = [1200, 630];

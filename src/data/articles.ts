@@ -92,9 +92,9 @@ I built a radial model with PyTOUGH and compared its pressure response with the 
 
 # What the pressure curves show
 
-In the explorer, select **Case 02** and choose **Same amplitude**. At 1 metre amplitude, the pressure rise at the end of the test was about **49 bar with one wave** and **40 bar with three waves**. Move the time slider back to see how the curves cross early in the test.
+In the explorer, select **Case 2**, choose **Same amplitude** below the viewer and click **End of test**. At 1 metre amplitude, the pressure rise at the end of the test was about **49 bar with one wave** and **40 bar with three waves**. Move the time slider back to see how the curves cross early in the test.
 
-These values are estimates from Figures 4.4.4 and 4.4.5. The 3D surfaces are illustrative reconstructions with exaggerated heights. The original simulation grid also changed the volume of permeable rock as the shape changed, so I cannot attribute the full difference to geometry alone.
+These values are estimates from Figures 4.4.4 and 4.4.5. The 3D surfaces have exaggerated heights. I interpolated the colors between the well and selected block curves because the full pressure fields are unavailable. Two appendix panels appear identical, so Case 4 uses the average off-well rise from Cases 2 and 6. The original simulation grid also changed the volume of permeable rock as the shape changed, so I cannot attribute the full difference to geometry alone.
 
 # The next experiment
 
